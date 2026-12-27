@@ -82,6 +82,7 @@ class TurfLogicUiTest {
             ready
         }
         composeRule.onNodeWithTag("btn_run_ai_sample_scan").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             val found = composeRule.onAllNodesWithTag("card_ai_result").fetchSemanticsNodes().isNotEmpty()
             if (!found) Thread.sleep(25)

@@ -513,7 +513,6 @@ class TurfLogicViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun setProPreviewEnabled(enabled: Boolean) = viewModelScope.launch {
         prefsRepo.setProPreviewEnabled(enabled)
-        bannerState.value = if (enabled) "Test Pro Preview enabled" else "Switched to Free tier"
     }
 
     fun openPaywall() {
