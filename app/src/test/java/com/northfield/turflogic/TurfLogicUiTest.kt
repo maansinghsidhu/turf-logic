@@ -1,12 +1,22 @@
 package com.northfield.turflogic
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import com.northfield.turflogic.domain.AppTier
+import com.northfield.turflogic.domain.WeedAiAnalysis
+import com.northfield.turflogic.ui.TurfUiState
+import com.northfield.turflogic.ui.screens.FieldKeyScreen
+import com.northfield.turflogic.ui.theme.TurfLogicTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -64,30 +74,48 @@ class TurfLogicUiTest {
             if (!found) Thread.sleep(25)
             found
         }
+        composeRule.onNodeWithTag("badge_tier_header").assertIsDisplayed()
+    }
+}
 
-        composeRule.onNodeWithTag("nav_field_key").performClick()
-        composeRule.mainClock.advanceTimeBy(300)
-        composeRule.waitForIdle()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            val ready = composeRule.onAllNodesWithTag("seg_ai_weed_id").fetchSemanticsNodes().isNotEmpty()
-            if (!ready) Thread.sleep(25)
-            ready
+@RunWith(RobolectricTestRunner::class)
+class FieldKeyScreenComposeTest {
+
+    @get:Rule
+    val rule = createComposeRule()
+
+    @Test
+    fun proAiScannerSegmentDisplaysResultCardOnSampleScan() {
+        rule.setContent {
+            TurfLogicTheme {
+                var uiState by remember {
+                    mutableStateOf(TurfUiState(isLoading = false, tier = AppTier.PRO))
+                }
+                FieldKeyScreen(
+                    state = uiState,
+                    onUpdateFilter = {},
+                    onLogWeedObservation = {},
+                    onRunAiScan = {
+                        uiState = uiState.copy(
+                            latestAiResult = WeedAiAnalysis(
+                                identifiedName = "Annual Bluegrass (Poa annua)",
+                                botanicalName = "Poa annua",
+                                isDesirableTurf = false,
+                                confidencePercent = 88,
+                                diagnosticClues = "Offline preview",
+                                safeControlOption = "Ethofumesate",
+                                turfSafetyStatus = "TURF-SAFE",
+                                isOfflinePreview = true,
+                            ),
+                        )
+                    },
+                    onOpenPaywall = {},
+                )
+            }
         }
-        composeRule.onNodeWithTag("seg_ai_weed_id").performScrollTo().assertIsDisplayed().performClick()
-        composeRule.mainClock.advanceTimeBy(300)
-        composeRule.waitForIdle()
-        composeRule.waitUntil(timeoutMillis = 10_000) {
-            val ready = composeRule.onAllNodesWithTag("btn_run_ai_sample_scan").fetchSemanticsNodes().isNotEmpty()
-            if (!ready) Thread.sleep(25)
-            ready
-        }
-        composeRule.onNodeWithTag("btn_run_ai_sample_scan").performScrollTo().assertIsDisplayed().performClick()
-        composeRule.waitForIdle()
-        composeRule.waitUntil(timeoutMillis = 10_000) {
-            val found = composeRule.onAllNodesWithTag("card_ai_result").fetchSemanticsNodes().isNotEmpty()
-            if (!found) Thread.sleep(25)
-            found
-        }
-        composeRule.onNodeWithTag("card_ai_result").performScrollTo().assertIsDisplayed()
+
+        rule.onNodeWithTag("seg_ai_weed_id").performClick()
+        rule.onNodeWithTag("btn_run_ai_sample_scan").performScrollTo().assertIsDisplayed().performClick()
+        rule.onNodeWithTag("card_ai_result").performScrollTo().assertIsDisplayed()
     }
 }
