@@ -255,7 +255,11 @@ private fun AgronomyTopRibbon(
                 )
             }
             Surface(
-                color = if (state.tier == AppTier.PRO) palette.harvestBrass else MaterialTheme.colorScheme.primaryContainer,
+                color = if (state.tier == AppTier.PRO) {
+                    palette.harvestBrass
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer
+                },
                 shape = MaterialTheme.shapes.small,
                 onClick = onOpenPaywall,
                 modifier = Modifier.testTag("badge_tier_header"),

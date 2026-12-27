@@ -212,7 +212,11 @@ private fun WeedEvaluationCard(
                     )
                 }
             }
-            Text(text = eval.weed.keyTraits, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(
+                text = eval.weed.keyTraits,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
             Text(
                 text = stringResource(R.string.key_recommended_active_fmt, eval.recommendedActive),
                 style = MaterialTheme.typography.bodyMedium,
@@ -401,7 +405,10 @@ private fun AiResultCard(res: WeedAiAnalysis) {
         modifier = Modifier.fillMaxWidth().testTag("card_ai_result"),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(text = "${res.identifiedName} (${res.confidencePercent}%)", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "${res.identifiedName} (${res.confidencePercent}%)",
+                style = MaterialTheme.typography.titleMedium,
+            )
             Text(
                 text = res.botanicalName,
                 style = MaterialTheme.typography.bodySmall,

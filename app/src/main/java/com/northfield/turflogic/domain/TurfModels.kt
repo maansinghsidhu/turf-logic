@@ -38,14 +38,18 @@ data class BotanicalProfile(
     val leafTipNote: String,
 )
 
-enum class TurfCultivar(
-    val displayName: String,
-    val seasonType: TurfSeasonType,
-    val botany: BotanicalProfile,
+data class AgronomyProfile(
     val mowMinInches: Double,
     val mowMaxInches: Double,
     val annualMaxNPer1000: Double,
     val activeMonths: Set<Int>,
+)
+
+enum class TurfCultivar(
+    val displayName: String,
+    val seasonType: TurfSeasonType,
+    val botany: BotanicalProfile,
+    val agronomy: AgronomyProfile,
 ) {
     BERMUDA(
         displayName = "Bermudagrass",
@@ -57,10 +61,7 @@ enum class TurfCultivar(
             primaryHabit = GrowthHabit.STOLONS,
             leafTipNote = "Pointed tip, fine-to-medium blades with both stolons and rhizomes",
         ),
-        mowMinInches = 0.75,
-        mowMaxInches = 2.0,
-        annualMaxNPer1000 = 4.0,
-        activeMonths = setOf(5, 6, 7, 8, 9),
+        agronomy = AgronomyProfile(0.75, 2.0, 4.0, setOf(5, 6, 7, 8, 9)),
     ),
     ZOYSIA(
         displayName = "Zoysiagrass",
@@ -72,10 +73,7 @@ enum class TurfCultivar(
             primaryHabit = GrowthHabit.STOLONS,
             leafTipNote = "Stiff, needle-like pointed blades; dense carpet via stolons & rhizomes",
         ),
-        mowMinInches = 1.0,
-        mowMaxInches = 2.5,
-        annualMaxNPer1000 = 2.5,
-        activeMonths = setOf(5, 6, 7, 8, 9),
+        agronomy = AgronomyProfile(1.0, 2.5, 2.5, setOf(5, 6, 7, 8, 9)),
     ),
     ST_AUGUSTINE(
         displayName = "St. Augustinegrass",
@@ -87,10 +85,7 @@ enum class TurfCultivar(
             primaryHabit = GrowthHabit.STOLONS,
             leafTipNote = "Broad coarse blade, pinched petiole base, boat-shaped tip",
         ),
-        mowMinInches = 3.0,
-        mowMaxInches = 4.0,
-        annualMaxNPer1000 = 3.5,
-        activeMonths = setOf(4, 5, 6, 7, 8, 9, 10),
+        agronomy = AgronomyProfile(3.0, 4.0, 3.5, setOf(4, 5, 6, 7, 8, 9, 10)),
     ),
     TALL_FESCUE(
         displayName = "Turf-Type Tall Fescue",
@@ -102,10 +97,7 @@ enum class TurfCultivar(
             primaryHabit = GrowthHabit.BUNCH,
             leafTipNote = "Prominent vertical ribs on upper blade, serrated edges, bunch-type",
         ),
-        mowMinInches = 3.0,
-        mowMaxInches = 4.0,
-        annualMaxNPer1000 = 3.5,
-        activeMonths = setOf(3, 4, 5, 9, 10, 11),
+        agronomy = AgronomyProfile(3.0, 4.0, 3.5, setOf(3, 4, 5, 9, 10, 11)),
     ),
     KENTUCKY_BLUEGRASS(
         displayName = "Kentucky Bluegrass",
@@ -117,10 +109,7 @@ enum class TurfCultivar(
             primaryHabit = GrowthHabit.RHIZOMES,
             leafTipNote = "Distinctive boat-shaped leaf tip with dual translucent midrib lines",
         ),
-        mowMinInches = 2.5,
-        mowMaxInches = 3.5,
-        annualMaxNPer1000 = 4.0,
-        activeMonths = setOf(4, 5, 6, 9, 10, 11),
+        agronomy = AgronomyProfile(2.5, 3.5, 4.0, setOf(4, 5, 6, 9, 10, 11)),
     ),
     PERENNIAL_RYEGRASS(
         displayName = "Perennial Ryegrass",
@@ -132,10 +121,7 @@ enum class TurfCultivar(
             primaryHabit = GrowthHabit.BUNCH,
             leafTipNote = "Glossy dark-green underside, reddish stem base, narrow clasping auricles",
         ),
-        mowMinInches = 2.0,
-        mowMaxInches = 3.0,
-        annualMaxNPer1000 = 3.5,
-        activeMonths = setOf(3, 4, 5, 9, 10, 11),
+        agronomy = AgronomyProfile(2.0, 3.0, 3.5, setOf(3, 4, 5, 9, 10, 11)),
     ),
     ;
 
@@ -144,6 +130,10 @@ enum class TurfCultivar(
     val vernation: VernationType get() = botany.vernation
     val primaryHabit: GrowthHabit get() = botany.primaryHabit
     val leafTipNote: String get() = botany.leafTipNote
+    val mowMinInches: Double get() = agronomy.mowMinInches
+    val mowMaxInches: Double get() = agronomy.mowMaxInches
+    val annualMaxNPer1000: Double get() = agronomy.annualMaxNPer1000
+    val activeMonths: Set<Int> get() = agronomy.activeMonths
 }
 
 enum class SpreaderModel(val displayName: String, val maxDial: Double, val dialStep: Double) {

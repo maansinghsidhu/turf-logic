@@ -127,11 +127,13 @@ fun NpkSpreaderDialCanvas(
                 drawDialGeometry(
                     animatedTarget = animatedTarget,
                     animatedBudget = animatedBudget,
-                    palette = palette,
-                    primaryColor = colors.primary,
-                    budgetRingColor = budgetRingColor,
-                    majorTickColor = colors.onSurfaceVariant,
-                    minorTickColor = colors.outlineVariant,
+                    dialColors = DialColors(
+                        palette = palette,
+                        primaryColor = colors.primary,
+                        budgetRingColor = budgetRingColor,
+                        majorTickColor = colors.onSurfaceVariant,
+                        minorTickColor = colors.outlineVariant,
+                    ),
                 )
             }
             DialCenterReadout(
@@ -165,15 +167,24 @@ private fun snapDialAngle(pos: Offset, width: Float, height: Float): Double? {
     }
 }
 
+private data class DialColors(
+    val palette: TurfExtendedPalette,
+    val primaryColor: Color,
+    val budgetRingColor: Color,
+    val majorTickColor: Color,
+    val minorTickColor: Color,
+)
+
 private fun DrawScope.drawDialGeometry(
     animatedTarget: Float,
     animatedBudget: Float,
-    palette: TurfExtendedPalette,
-    primaryColor: Color,
-    budgetRingColor: Color,
-    majorTickColor: Color,
-    minorTickColor: Color,
+    dialColors: DialColors,
 ) {
+    val palette = dialColors.palette
+    val primaryColor = dialColors.primaryColor
+    val budgetRingColor = dialColors.budgetRingColor
+    val majorTickColor = dialColors.majorTickColor
+    val minorTickColor = dialColors.minorTickColor
     val outerStroke = 18.dp.toPx()
     val innerStroke = 10.dp.toPx()
     val pad = outerStroke / 2f + 10.dp.toPx()

@@ -26,5 +26,6 @@ complexity:
     thresholdInFiles: 35
     thresholdInClasses: 35
     thresholdInInterfaces: 18
+    thresholdInObjects: 18
   CyclomaticComplexMethod:
     threshold: 20
