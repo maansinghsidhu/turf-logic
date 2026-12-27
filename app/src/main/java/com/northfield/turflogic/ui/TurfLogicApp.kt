@@ -96,6 +96,10 @@ fun TurfLogicApp(
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = backStackEntry?.destination?.route ?: initialRoute
 
+        LaunchedEffect(currentRoute) {
+            snackbarHostState.currentSnackbarData?.dismiss()
+        }
+
         Scaffold(
             modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
