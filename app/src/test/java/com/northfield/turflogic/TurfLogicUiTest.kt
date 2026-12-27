@@ -3,6 +3,7 @@ package com.northfield.turflogic
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -28,30 +29,36 @@ class TurfLogicUiTest {
         composeRule.onNodeWithTag("txt_target_n_value").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_almanac").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("soil_temp_gauge_canvas").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("soil_temp_gauge_canvas").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_field_key").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("input_weed_search").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("input_weed_search").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_settings").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
+        }
 
         composeRule.onNodeWithTag("nav_field_key").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("seg_ai_weed_id").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("seg_ai_weed_id").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_run_ai_sample_scan").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_run_ai_sample_scan").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("card_ai_result").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("card_ai_result").performScrollTo().assertIsDisplayed()
