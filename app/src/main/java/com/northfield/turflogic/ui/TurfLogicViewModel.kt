@@ -34,7 +34,6 @@ import com.northfield.turflogic.domain.TurfCultivar
 import com.northfield.turflogic.domain.VernationType
 import com.northfield.turflogic.domain.WeedAiAnalysis
 import com.northfield.turflogic.domain.WeedSafetyEvaluation
-import com.northfield.turflogic.domain.WeedSpecies
 import com.northfield.turflogic.widget.TurfWindowWidget
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

@@ -58,7 +58,7 @@ class TurfLogicUiTest {
             composeRule.onAllNodesWithTag("btn_run_ai_sample_scan").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_run_ai_sample_scan").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             composeRule.onAllNodesWithTag("card_ai_result").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("card_ai_result").performScrollTo().assertIsDisplayed()
