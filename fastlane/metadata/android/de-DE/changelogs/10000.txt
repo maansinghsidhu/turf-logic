@@ -1,0 +1,1 @@
+Erste Version von TurfLogic: Offline-N-P-K-Streuerring, 55°F-Vorauflauf-Almanach, botanischer Rasenschlüssel, Herbizid-Sicherheitsprüfer, Glance-Widget und Gemini 2.5 Flash KI-Unkrautscanner.

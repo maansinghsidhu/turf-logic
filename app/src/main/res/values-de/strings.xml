@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TurfLogic</string>
+    <string name="default_zone_name">Vorgarten</string>
+
+    <string name="widget_name">Rasen-Fenster &amp; Schnitthöhe</string>
+    <string name="widget_description">Live-Boden-Vorauflauf-Fenster, Schnitthöhenband und verbleibender Jahres-N.</string>
+    <string name="widget_window_dormant">Ruhend — Stickstoff aussetzen</string>
+    <string name="widget_window_pre_emergent">Vorauflauf 50–55°F Ideal</string>
+    <string name="widget_window_optimal">Optimales Rasenfenster 55–70°F</string>
+    <string name="widget_window_heat_caution">Hitzestress-Warnung 70–84°F</string>
+    <string name="widget_window_lockout">Herbizid-Sperre 85°F+</string>
+    <string name="widget_mow_fmt">Mähen auf %1$s</string>
+    <string name="widget_n_left_fmt">%1$s übrig</string>
+
+    <string name="shortcut_quick_npk_short">Schnell-NPK</string>
+    <string name="shortcut_quick_npk_long">Schnell-NPK Streuer-Einstellring</string>
+
+    <string name="nav_dial">Einstellring</string>
+    <string name="nav_almanac">Almanach</string>
+    <string name="nav_field_key">Bestimmungsschlüssel</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="share_report_chooser">TurfLogic-Bericht teilen</string>
+
+    <string name="dial_canvas_a11y">Stickstoff-Aufwandmengenring auf %1$s Pfund pro tausend Quadratfuß eingestellt, Streuereinstellung %2$s</string>
+    <string name="dial_target_n_label">ZIEL-STICKSTOFF</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1.000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">Jahres-N: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">STREUER-EINSTELLUNG</string>
+    <string name="cd_decrease_target_n">Ziel-Stickstoff verringern</string>
+    <string name="cd_increase_target_n">Ziel-Stickstoff erhöhen</string>
+
+    <string name="soil_gauge_a11y">Bodentemperaturmessgerät bei %1$d Grad Fahrenheit</string>
+
+    <string name="dial_cultivar_label">Rasensorte &amp; Rasengröße</string>
+    <string name="label_lawn_area_sqft">Rasenfläche (sq ft)</string>
+    <string name="label_lawn_area_sqm">Rasenfläche (m²)</string>
+    <string name="label_spreader_model">Streuer-Trichtermodell</string>
+    <string name="guardrail_exceeded">Jahres-N-Obergrenze überschritten (%1$s vs max. %2$s lb/1k). Menge reduzieren.</string>
+    <string name="guardrail_warning">Annäherung an Jahres-N-Obergrenze (%1$s lb/1k dieses Jahr verbleibend).</string>
+    <string name="guardrail_ok">Im Rahmen des Jahres-N-Budgets (%1$s lb/1k dieses Jahr verbleibend).</string>
+
+    <string name="metric_total_product">Gesamtprodukt</string>
+    <string name="metric_bag_rate">Sackmenge</string>
+    <string name="metric_bags_needed">Säcke (Kaufen)</string>
+
+    <string name="dial_npk_presets_label">N-P-K-Dünger-Verhältnis &amp; Sackgewicht</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">Sack (lbs)</string>
+    <string name="label_bag_kg">Sack (kg)</string>
+
+    <string name="btn_log_application">Anwendung protokollieren</string>
+    <string name="dialog_log_app_title">Rasenanwendung protokollieren</string>
+    <string name="label_product_name">Produktname</string>
+    <string name="label_notes_optional">Notizen (optional)</string>
+    <string name="btn_save">Speichern</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="btn_done">Fertig</string>
+    <string name="btn_delete">Löschen</string>
+    <string name="cd_close">Schließen</string>
+
+    <string name="almanac_soil_temp_title">5-Tage-Bodentemperatur &amp; Vorauflauf-Fenster</string>
+    <string name="almanac_calendar_title_fmt">12-Monats-Kalender — %1$s</string>
+    <string name="almanac_mow_target_fmt">Mähen auf %1$s · Ziel-N %2$s lb/1k</string>
+    <string name="almanac_history_title">Anwendungsprotokoll &amp; Berichte</string>
+    <string name="btn_export_csv">CSV exportieren</string>
+    <string name="btn_export_pdf">Branded PDF</string>
+    <string name="empty_history_title">Noch keine Anwendungen protokolliert</string>
+    <string name="empty_history_desc">Stellen Sie Ihre N-P-K-Streuungsrate ein und protokollieren Sie Ihre erste Anwendung, um die jährlichen Stickstoffbudgets zu verfolgen.</string>
+    <string name="btn_go_to_dial">Streuer-Einstellring öffnen</string>
+    <string name="cd_delete_application">Anwendungseintrag löschen</string>
+    <string name="dialog_delete_title">Anwendung löschen?</string>
+    <string name="dialog_delete_body_fmt">%1$s aus Ihrem saisonalen Protokoll entfernen?</string>
+
+    <string name="key_tab_weeds">Unkraut-Sicherheit</string>
+    <string name="key_tab_botanical">Rasen-Bestimmung</string>
+    <string name="key_tab_ai_id">KI-Foto-ID</string>
+    <string name="key_search_weeds_hint">Unkräuter suchen (Hirse, Zypergras, Poa)</string>
+    <string name="key_safety_context_fmt">Geprüft gegen %1$s bei %2$d°F</string>
+    <string name="key_no_weeds_matched">Keine Unkräuter entsprechen Ihrem Filter.</string>
+    <string name="safety_turf_safe">RASENSICHER</string>
+    <string name="safety_caution_spot">VORSICHT / PUNKTUELL</string>
+    <string name="safety_do_not_apply">NICHT ANWENDEN</string>
+    <string name="key_recommended_active_fmt">Aktive Option: %1$s</string>
+    <string name="btn_log_weed_check">Unkraut-Prüfung speichern</string>
+
+    <string name="botanical_ligule_title">Blatthäutchen (Ligula)</string>
+    <string name="botanical_vernation_title">Knospenlage (Vernation)</string>
+    <string name="botanical_auricle_title">Öhrchen (Auriculae)</string>
+    <string name="botanical_habit_title">Wuchsform</string>
+    <string name="botanical_specs_fmt">Mähen auf %1$s in · Max. Jahres-N %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Gemini 2.5 Flash Unkraut- &amp; Rasen-KI</string>
+    <string name="ai_scanner_desc">Wählen Sie ein klares Rasenfoto über den berechtigungsfreien Android Photo Picker aus, um Hirse, Dallisgras, Zypergras und Poa annua von erwünschtem Rasen zu unterscheiden.</string>
+    <string name="btn_pick_photo_gemini">Rasenfoto wählen (Gemini KI)</string>
+    <string name="btn_run_sample_ai_check">Offline-Vorschau-Scan ausführen</string>
+    <string name="btn_unlock_ai_pro">KI-Unkrautscanner freischalten (Pro)</string>
+    <string name="ai_analyzing_label">Analysiere Blattmerkmale &amp; Rasensicherheit...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro aktiv</string>
+    <string name="settings_free_active">TurfLogic Free (Offline-Kern)</string>
+    <string name="btn_manage_pro">Pro-Plan anzeigen</string>
+    <string name="btn_upgrade_pro">Auf TurfLogic Pro upgraden</string>
+    <string name="settings_pro_preview_title">Pro-Vorschau testen / debuggen</string>
+    <string name="settings_pro_preview_desc">Lokale Pro-Vorschau für Offline-Verifizierung umschalten</string>
+    <string name="settings_zones_title">Rasenzonen</string>
+    <string name="btn_add_zone">Zone hinzufügen</string>
+    <string name="cd_delete_zone">Zone löschen</string>
+    <string name="settings_sync_title">Cloud-Backup &amp; Multi-Zonen-Sync</string>
+    <string name="btn_google_sign_in">Mit Google anmelden</string>
+    <string name="btn_sign_out">Abmelden</string>
+    <string name="btn_sync_now">Jetzt synchronisieren</string>
+    <string name="settings_display_title">Einheiten &amp; Anzeige</string>
+    <string name="settings_metric_units">Metrische Einheiten (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_privacy_title">Offline-First-Datenschutzgarantie</string>
+    <string name="settings_privacy_desc" formatted="false">Keine Werbung, kein Zwanglogin, keine sensiblen Berechtigungen. Kernrechnungen, Bestimmungsschlüssel und Herbizidprüfungen laufen 100% offline.</string>
+    <string name="dialog_add_zone_title">Rasenzone hinzufügen</string>
+    <string name="label_zone_name">Zonenname (z. B. Garten hinten)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">KI-Unkrauterkennung, Multi-Zonen-Sync &amp; HOA-PDF-Pläne</string>
+    <string name="paywall_benefit_ai">Multimodale Unkraut- &amp; Rasen-KI-Erkennung via Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_zones">Unbegrenzte Multi-Zonen-Rasen &amp; benutzerdefinierte Streuer</string>
+    <string name="paywall_benefit_pdf">Gepflegte Rasenpflege- &amp; Nährstoffplan-PDF-Berichte</string>
+    <string name="paywall_benefit_sync">Verschlüsseltes Cloud-Backup über Google-Anmeldung</string>
+    <string name="paywall_best_value">BESTER WERT</string>
+    <string name="paywall_select_plan">Auswählen</string>
+    <string name="paywall_restore">Käufe wiederherstellen</string>
+    <string name="paywall_continue_free">Kostenlos fortfahren</string>
+</resources>

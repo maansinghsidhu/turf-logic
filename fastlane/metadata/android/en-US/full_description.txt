@@ -1,0 +1,10 @@
+TurfLogic is your offline-first professional agronomy workstation designed to dial exact N-P-K fertilizer spreader rates, track annual nitrogen budgets, time 55°F / 70°F soil pre-emergent windows, and check selective-herbicide safety across cool-season and warm-season turfgrasses.
+
+KEY FEATURES:
+- Interactive N-P-K Spreader Dial: Rotary dial calculating precise bag weight, product rates (lbs/1k sq ft & kg/100m²), bag counts, and spreader settings (Scotts, Echo, Lesco, EarthWay) with live annual N guardrails.
+- Soil Temp Almanac & Calendar: Cultivar-tailored mow height bands, spring crabgrass pre-emergent alerts (55°F), fall Poa annua triggers (70°F), and 85°F+ herbicide volatility lockouts.
+- Botanical Turf Key & Herbicide Safety Matrix: Filter Bermuda, Zoysia, Kentucky Bluegrass, and Fescue by ligule, vernation, auricle, and growth habit with clear turf-safety checks.
+- Native Android Superpowers: Glance home-screen seasonal turf window widget and Quick NPK spreader shortcuts.
+- TurfLogic Pro: Gemini 2.5 Flash multimodal weed & turfgrass photo ID via zero-permission Android Photo Picker, unlimited multi-zone tracking, branded HOA PDF reports, and encrypted Google cloud backup.
+
+Zero ads, zero forced login, zero sensitive permissions. Core N-P-K math runs 100% offline.

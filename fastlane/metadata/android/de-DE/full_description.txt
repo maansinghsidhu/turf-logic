@@ -1,0 +1,10 @@
+TurfLogic ist Ihre professionelle Offline-First-Agronomie-Workstation, um exakte N-P-K-Düngerstreumengen zu berechnen, jährliche Stickstoffbudgets zu verfolgen, 55°F / 70°F Boden-Vorauflauf-Fenster zu timen und Herbizidsicherheit zu prüfen.
+
+HAUPTMERKMALE:
+- Interaktiver N-P-K-Streuer-Einstellring: Drehring zur Berechnung von Sackgewicht, Produktaufwandmengen, Sackanzahl und Streuereinstellungen (Scotts, Echo, Lesco, EarthWay) mit Live-N-Obergrenzen.
+- Bodentemperatur-Almanach & Kalender: Sortenangepasste Schnitthöhen, Hirse-Frühjahrsalarme (55°F), Poa annua im Herbst (70°F) und Hitzesperren (85°F+).
+- Botanischer Rasenschlüssel & Sicherheitsmatrix: Filtern Sie Grassorten nach Blatthäutchen, Vernation, Öhrchen und Wuchsform mit Rasensicherheitsprüfungen.
+- Android-Superkräfte: Glance-Startwissen-Widget und Quick-NPK-Verknüpfungen.
+- TurfLogic Pro: Multimodale Unkrauterkennung via Gemini 2.5 Flash mit berechtigungsfreiem Android Photo Picker, unbegrenztem Multi-Zonen-Tracking, HOA-PDF-Berichten und Cloud-Backup.
+
+Keine Werbung, kein Zwanglogin, keine sensiblen Berechtigungen. N-P-K-Berechnungen laufen 100% offline.

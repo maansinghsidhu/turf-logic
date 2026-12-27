@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_zone_name">العشب الأمامي</string>
+
+    <string name="widget_name">نافذة العشب وارتفاع الجزّ</string>
+    <string name="widget_description">نافذة التربة قبل المنبت الحية، ونطاق ارتفاع الجز، والنيتروجين السنوي المتبقي.</string>
+    <string name="widget_window_dormant">فترة السكون — تأجيل النيتروجين</string>
+    <string name="widget_window_pre_emergent">50–55°F الذروة قبل المنبت</string>
+    <string name="widget_window_optimal">55–70°F نافذة العشب المثالية</string>
+    <string name="widget_window_heat_caution">70–84°F مراقبة الإجهاد الحراري</string>
+    <string name="widget_window_lockout">85°F+ حظر مبيدات الأعشاب</string>
+    <string name="widget_mow_fmt">جزّ %1$s</string>
+    <string name="widget_n_left_fmt">متبقي %1$s</string>
+
+    <string name="shortcut_quick_npk_short">NPK سريع</string>
+    <string name="shortcut_quick_npk_long">قرص ناشر NPK السريع</string>
+
+    <string name="nav_dial">القرص</string>
+    <string name="nav_almanac">التقويم الزراعي</string>
+    <string name="nav_field_key">دليل الحقل</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="share_report_chooser">مشاركة تقرير TurfLogic</string>
+
+    <string name="dial_canvas_a11y">تم ضبط قرص معدل النيتروجين على %1$s رطل لكل ألف قدم مربع، إعداد الناشر %2$s</string>
+    <string name="dial_target_n_label">النيتروجين المستهدف</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1,000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">النيتروجين السنوي: %1$s / %2$s رطل</string>
+    <string name="dial_spreader_setting_label">قرص الناشر</string>
+    <string name="cd_decrease_target_n">تقليل النيتروجين المستهدف</string>
+    <string name="cd_increase_target_n">زيادة النيتروجين المستهدف</string>
+
+    <string name="soil_gauge_a11y">مقياس حرارة التربة عند %1$d درجة فهرنهايت</string>
+
+    <string name="dial_cultivar_label">صنف العشب ومساحة العشب</string>
+    <string name="label_lawn_area_sqft">مساحة العشب (sq ft)</string>
+    <string name="label_lawn_area_sqm">مساحة العشب (m²)</string>
+    <string name="label_spreader_model">طراز قمع الناشر</string>
+    <string name="guardrail_exceeded">تم تجاوز الحد الأقصى السنوي للنيتروجين (%1$s مقابل حد أقصى %2$s رطل/1k). قم بتقليل المعدل.</string>
+    <string name="guardrail_warning">الاقتراب من الحد الأقصى السنوي للنيتروجين (%1$s رطل/1k متبقية هذا العام).</string>
+    <string name="guardrail_ok">ضمن ميزانية النيتروجين السنوية (%1$s رطل/1k متبقية هذا العام).</string>
+
+    <string name="metric_total_product">إجمالي المنتج</string>
+    <string name="metric_bag_rate">معدل الكيس</string>
+    <string name="metric_bags_needed">الأكياس (للشراء)</string>
+
+    <string name="dial_npk_presets_label">نسبة سماد N-P-K ووزن الكيس</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">الكيس (lbs)</string>
+    <string name="label_bag_kg">الكيس (kg)</string>
+
+    <string name="btn_log_application">تسجيل الاستخدام</string>
+    <string name="dialog_log_app_title">تسجيل استخدام العشب</string>
+    <string name="label_product_name">اسم المنتج</string>
+    <string name="label_notes_optional">ملاحظات (اختياري)</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_done">تم</string>
+    <string name="btn_delete">حذف</string>
+    <string name="cd_close">إغلاق</string>
+
+    <string name="almanac_soil_temp_title">حرارة التربة لمدة 5 أيام ونافذة ما قبل الإنبات</string>
+    <string name="almanac_calendar_title_fmt">تقويم 12 شهراً — %1$s</string>
+    <string name="almanac_mow_target_fmt">جزّ %1$s · النيتروجين المستهدف %2$s رطل/1k</string>
+    <string name="almanac_history_title">سجل الاستخدام والتقارير</string>
+    <string name="btn_export_csv">تصدير CSV</string>
+    <string name="btn_export_pdf">PDF معتمد</string>
+    <string name="empty_history_title">لم يتم تسجيل أي استخدام بعد</string>
+    <string name="empty_history_desc">قم بضبط معدل ناشر N-P-K وتسجيل استخدامك الأول لتتبع ميزانية النيتروجين السنوية.</string>
+    <string name="btn_go_to_dial">فتح قرص الناشر</string>
+    <string name="cd_delete_application">حذف إدخال الاستخدام</string>
+    <string name="dialog_delete_title">حذف الاستخدام؟</string>
+    <string name="dialog_delete_body_fmt">إزالة %1$s من سجللك الموسمي؟</string>
+
+    <string name="key_tab_weeds">سلامة الأعشاب الضارة</string>
+    <string name="key_tab_botanical">دليل العشب</string>
+    <string name="key_tab_ai_id">التعرف بالذكاء الاصطناعي</string>
+    <string name="key_search_weeds_hint">البحث عن الأعشاب (عشب السلطعون، السعد، البويا)</string>
+    <string name="key_safety_context_fmt">تم التحقق منها مقابل %1$s عند %2$d°F</string>
+    <string name="key_no_weeds_matched">لا توجد أعشاب تطابق عامل التصفية الحالي.</string>
+    <string name="safety_turf_safe">آمن للعشب</string>
+    <string name="safety_caution_spot">تنبيه / موضع محدد</string>
+    <string name="safety_do_not_apply">لا تطبق</string>
+    <string name="key_recommended_active_fmt">المادة الفعالة الموصى بها: %1$s</string>
+    <string name="btn_log_weed_check">حفظ فحص الأعشاب</string>
+
+    <string name="botanical_ligule_title">بنية اللسين</string>
+    <string name="botanical_vernation_title">الالتفاف (طريقة طي النصل)</string>
+    <string name="botanical_auricle_title">الأذينات</string>
+    <string name="botanical_habit_title">عادة النمو</string>
+    <string name="botanical_specs_fmt">جزّ %1$s in · الحد الأقصى السنوي للنيتروجين %2$s رطل/1k</string>
+
+    <string name="ai_scanner_title">التعرف بالذكاء الاصطناعي Gemini 2.5 Flash على الأعشاب والعشب</string>
+    <string name="ai_scanner_desc">اختر صورة واضحة للعشب عبر منتقي الصور في أندرويد (بدون أذونات) لفصل عشب السلطعون، والسعد، وبويا عن العشب المرغوب.</string>
+    <string name="btn_pick_photo_gemini">اختيار صورة العشب (Gemini AI)</string>
+    <string name="btn_run_sample_ai_check">تشغيل فحص المعاينة بدون إنترنت</string>
+    <string name="btn_unlock_ai_pro">فتح ماسح الأعشاب بالذكاء الاصطناعي (Pro)</string>
+    <string name="ai_analyzing_label">جاري تحليل خصائص الأوراق وسلامة العشب...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro مفعل</string>
+    <string name="settings_free_active">TurfLogic المجاني (الأساسي بدون إنترنت)</string>
+    <string name="btn_manage_pro">عرض خطة Pro</string>
+    <string name="btn_upgrade_pro">الترقية إلى TurfLogic Pro</string>
+    <string name="settings_pro_preview_title">اختبار / تصحيح معاينة Pro</string>
+    <string name="settings_pro_preview_desc">تبديل معاينة Pro المحلية للتحقق بدون إنترنت</string>
+    <string name="settings_zones_title">مناطق العشب</string>
+    <string name="btn_add_zone">إضافة منطقة</string>
+    <string name="cd_delete_zone">حذف المنطقة</string>
+    <string name="settings_sync_title">نسخ احتياطي سحابي اختياري ومزامنة متعددة المناطق</string>
+    <string name="btn_google_sign_in">تسجيل الدخول بواسطة Google</string>
+    <string name="btn_sign_out">تسجيل الخروج</string>
+    <string name="btn_sync_now">مزامنة الآن</string>
+    <string name="settings_display_title">الوحدات والعرض</string>
+    <string name="settings_metric_units">الوحدات المتريّة (m², kg, °C)</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_privacy_title">ضمان الخصوصية أولاً بدون إنترنت</string>
+    <string name="settings_privacy_desc" formatted="false">بدون إعلانات، بدون تسجيل دخول إلزامي، بدون أذونات حساسة. تعمل حسابات N-P-K الأساسية والمفاتيح النباتية وفحوصات مبيدات الأعشاب بدون إنترنت بنسبة 100%.</string>
+    <string name="dialog_add_zone_title">إضافة منطقة عشب</string>
+    <string name="label_zone_name">اسم المنطقة (مثل: الفناء الخلفي)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">التعرف الذكي على الأعشاب، مزامنة متعددة المناطق وتقارير PDF معتمدة</string>
+    <string name="paywall_benefit_ai">التعرف متعدد الوسائط على الأعشاب والعشب بواسطة Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_zones">مساحات عشب غير محدودة وتتبع مخصص للناشر</string>
+    <string name="paywall_benefit_pdf">تقارير PDF معتمدة للعناية بالعشب وخطط المغذيات</string>
+    <string name="paywall_benefit_sync">نسخ احتياطي سحابي مشفر لأجهزة متعددة عبر تسجيل الدخول بـ Google</string>
+    <string name="paywall_best_value">أفضل قيمة</string>
+    <string name="paywall_select_plan">اختر</string>
+    <string name="paywall_restore">استعادة المشتريات</string>
+    <string name="paywall_continue_free">المتابعة بالمجاني</string>
+</resources>

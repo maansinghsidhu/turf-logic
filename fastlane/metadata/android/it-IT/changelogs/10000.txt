@@ -1,0 +1,1 @@
+Prima versione di TurfLogic: selettore spandiconcime N-P-K offline, almanacco preemergente a 55°F, chiave botanica, controllo sicurezza diserbanti, widget Glance e scanner IA Gemini 2.5 Flash.

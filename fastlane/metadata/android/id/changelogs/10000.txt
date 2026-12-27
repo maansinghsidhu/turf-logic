@@ -1,0 +1,2 @@
+- Peningkatan kecepatan identifikasi gulma AI & pelacakan multi-zona.
+- Perbaikan lokalisasi UI & peningkatan kinerja.

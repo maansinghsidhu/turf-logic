@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_zone_name">앞마당</string>
+
+    <string name="widget_name">잔디 상태 &amp; 예고 높이</string>
+    <string name="widget_description">실시간 발아 전 토양 시기, 예고 높이 대역 및 잔여 연간 N.</string>
+    <string name="widget_window_dormant">휴면 — 질소 투입 보류</string>
+    <string name="widget_window_pre_emergent">50–55°F 발아 전 최적기</string>
+    <string name="widget_window_optimal">55–70°F 잔디 생육 최적기</string>
+    <string name="widget_window_heat_caution">70–84°F 고온 스트레스 주의</string>
+    <string name="widget_window_lockout">85°F+ 제초제 살포 금지</string>
+    <string name="widget_mow_fmt">예고 %1$s</string>
+    <string name="widget_n_left_fmt">%1$s 남음</string>
+
+    <string name="shortcut_quick_npk_short">빠른 NPK</string>
+    <string name="shortcut_quick_npk_long">빠른 NPK 시비기 다이얼</string>
+
+    <string name="nav_dial">다이얼</string>
+    <string name="nav_almanac">알마낙</string>
+    <string name="nav_field_key">필드 키</string>
+    <string name="nav_settings">설정</string>
+
+    <string name="share_report_chooser">TurfLogic 보고서 공유</string>
+
+    <string name="dial_canvas_a11y">질소 시비율 다이얼이 1,000제곱피트당 %1$s파운드, 시비기 설정 %2$s(으)로 설정되었습니다</string>
+    <string name="dial_target_n_label">목표 질소</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1,000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">연간 N: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">시비기 다이얼</string>
+    <string name="cd_decrease_target_n">목표 질소 감소</string>
+    <string name="cd_increase_target_n">목표 질소 증가</string>
+
+    <string name="soil_gauge_a11y">화씨 %1$d도의 토양 온도계</string>
+
+    <string name="dial_cultivar_label">잔디 품종 &amp; 잔디 면적</string>
+    <string name="label_lawn_area_sqft">잔디 면적 (sq ft)</string>
+    <string name="label_lawn_area_sqm">잔디 면적 (m²)</string>
+    <string name="label_spreader_model">시비기 호퍼 모델</string>
+    <string name="guardrail_exceeded">연간 N 상한 초과 (%1$s 대 최대 %2$s lb/1k). 시비율을 줄이세요.</string>
+    <string name="guardrail_warning">연간 N 상한에 근접함 (올해 잔여 %1$s lb/1k).</string>
+    <string name="guardrail_ok">연간 N 예산 내 (올해 잔여 %1$s lb/1k).</string>
+
+    <string name="metric_total_product">총 제품량</string>
+    <string name="metric_bag_rate">포대 당 비율</string>
+    <string name="metric_bags_needed">포대 (구매)</string>
+
+    <string name="dial_npk_presets_label">N-P-K 비료 비율 &amp; 포대 중량</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">포대 (lbs)</string>
+    <string name="label_bag_kg">포대 (kg)</string>
+
+    <string name="btn_log_application">시비 기록</string>
+    <string name="dialog_log_app_title">잔디 시비 기록</string>
+    <string name="label_product_name">제품명</string>
+    <string name="label_notes_optional">메모 (선택사항)</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_done">완료</string>
+    <string name="btn_delete">삭제</string>
+    <string name="cd_close">닫기</string>
+
+    <string name="almanac_soil_temp_title">5일 토양 온도 &amp; 발아 전 시기</string>
+    <string name="almanac_calendar_title_fmt">12개월 캘린더 — %1$s</string>
+    <string name="almanac_mow_target_fmt">예고 %1$s · 목표 N %2$s lb/1k</string>
+    <string name="almanac_history_title">시비 기록 &amp; 보고서</string>
+    <string name="btn_export_csv">CSV 내보내기</string>
+    <string name="btn_export_pdf">브랜드 PDF</string>
+    <string name="empty_history_title">기록된 시비 내역이 없습니다</string>
+    <string name="empty_history_desc">N-P-K 시비기 비율을 설정하고 첫 번째 시비를 기록하여 연간 질소 예산을 추적하세요.</string>
+    <string name="btn_go_to_dial">시비기 다이얼 열기</string>
+    <string name="cd_delete_application">시비 항목 삭제</string>
+    <string name="dialog_delete_title">시비를 삭제하시겠습니까?</string>
+    <string name="dialog_delete_body_fmt">계절별 기록에서 %1$s을(를) 제거하시겠습니까?</string>
+
+    <string name="key_tab_weeds">잡초 안전성</string>
+    <string name="key_tab_botanical">잔디 식별</string>
+    <string name="key_tab_ai_id">AI 사진 ID</string>
+    <string name="key_search_weeds_hint">잡초 검색 (바랭이, 향부자, 새포아풀)</string>
+    <string name="key_safety_context_fmt">%2$d°F의 %1$s 기준 확인됨</string>
+    <string name="key_no_weeds_matched">현재 필터와 일치하는 잡초가 없습니다.</string>
+    <string name="safety_turf_safe">잔디 안전</string>
+    <string name="safety_caution_spot">주의 / 부분 살포</string>
+    <string name="safety_do_not_apply">살포 금지</string>
+    <string name="key_recommended_active_fmt">추천 성분: %1$s</string>
+    <string name="btn_log_weed_check">잡초 검사 저장</string>
+
+    <string name="botanical_ligule_title">엽설 구조</string>
+    <string name="botanical_vernation_title">중륵 엽서 (잎 접힘)</string>
+    <string name="botanical_auricle_title">이삭귀</string>
+    <string name="botanical_habit_title">생육 습성</string>
+    <string name="botanical_specs_fmt">예고 %1$s in · 연간 N 최대 %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Gemini 2.5 Flash 잡초 &amp; 잔디 AI 식별</string>
+    <string name="ai_scanner_desc">권한이 필요 없는 Android 사진 선택기를 사용하여 깨끗한 잔디 사진을 선택하고 바랭이, 참바랭이, 향부자, 새포아풀을 유용한 잔디와 구분하세요.</string>
+    <string name="btn_pick_photo_gemini">잔디 사진 선택 (Gemini AI)</string>
+    <string name="btn_run_sample_ai_check">오프라인 미리보기 검사 실행</string>
+    <string name="btn_unlock_ai_pro">AI 잡초 스캐너 잠금 해제 (Pro)</string>
+    <string name="ai_analyzing_label">잎 특성 및 잔디 안전성 분석 중...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro 활성화됨</string>
+    <string name="settings_free_active">TurfLogic 무료 버전 (오프라인 코어)</string>
+    <string name="btn_manage_pro">Pro 플랜 보기</string>
+    <string name="btn_upgrade_pro">TurfLogic Pro로 업그레이드</string>
+    <string name="settings_pro_preview_title">테스트 / 디버그 Pro 미리보기</string>
+    <string name="settings_pro_preview_desc">오프라인 검증을 위한 로컬 Pro 미리보기 토글</string>
+    <string name="settings_zones_title">잔디 구역</string>
+    <string name="btn_add_zone">구역 추가</string>
+    <string name="cd_delete_zone">구역 삭제</string>
+    <string name="settings_sync_title">선택적 클라우드 백업 &amp; 다중 구역 동기화</string>
+    <string name="btn_google_sign_in">Google 로그인</string>
+    <string name="btn_sign_out">로그아웃</string>
+    <string name="btn_sync_now">지금 동기화</string>
+    <string name="settings_display_title">단위 &amp; 디스플레이</string>
+    <string name="settings_metric_units">미터법 단위 (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_privacy_title">오프라인 우선 개인정보 보호 보장</string>
+    <string name="settings_privacy_desc" formatted="false">광고 없음, 강제 로그인 없음, 민감한 권한 없음. 핵심 N-P-K 산식, 식물학적 키 및 제초제 검사는 100% 오프라인으로 실행됩니다.</string>
+    <string name="dialog_add_zone_title">잔디 구역 추가</string>
+    <string name="label_zone_name">구역 이름 (예: 뒷마당)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">AI 잡초 ID, 다중 구역 동기화 &amp; 브랜드 HOA PDF 계획서</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash 멀티모달 잡초 및 잔디 사진 식별</string>
+    <string name="paywall_benefit_zones">무제한 다중 구역 잔디 관리 &amp; 맞춤형 시비기 추적</string>
+    <string name="paywall_benefit_pdf">브랜드 잔디 관리 및 영양분 계획 PDF 보고서</string>
+    <string name="paywall_benefit_sync">Google 로그인을 통한 암호화된 다중 기기 클라우드 백업</string>
+    <string name="paywall_best_value">최고 가성비</string>
+    <string name="paywall_select_plan">선택</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_continue_free">무료로 계속하기</string>
+</resources>

@@ -1,0 +1,9 @@
+TurfLogic adalah workstation manajemen rumput Android offline-first profesional dengan dial penebar pupuk N-P-K yang presisi, almanak suhu tanah, pemeriksaan keselamatan herbisida selektif, dan identifikasi gulma Gemini AI.
+
+Fitur Utama:
+- Rasio pupuk N-P-K interaktif & kalkulator dial penebar (lbs/1k sq ft & kg/100 m²)
+- Almanak suhu tanah 55°F/70°F & kalender 12 bulan
+- Kunci rumput botani & matriks keamanan herbisida selektif
+- Identifikasi foto gulma & rumput multimodal Gemini 2.5 Flash AI
+- Laporan PDF perawatan rumput bermerek & sinkronisasi multi-zona
+- Tanpa iklan, tanpa paksaan masuk, jaminan privasi 100% offline

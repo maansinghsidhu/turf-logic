@@ -1,0 +1,9 @@
+TurfLogic, hassas N-P-K gübre serpici kadranı, toprak sıcaklığı almanakı, seçici herbisit güvenlik kontrolü ve Gemini AI yabani ot tanımlama özelliklerine sahip çevrimdışı öncelikli profesyonel bir Android çim yönetimi iş istasyonudur.
+
+Temel Özellikler:
+- İnteraktif N-P-K gübre oranı ve serpici kadranı hesaplayıcı (lbs/1k sq ft ve kg/100 m²)
+- 55°F/70°F toprak sıcaklığı almanakı ve 12 aylık takvim
+- Botanik çim anahtarı ve seçici herbisit güvenlik matrisi
+- Gemini 2.5 Flash çok modlu yabani ot ve çim fotoğrafı AI tanımlama
+- Markalı çim bakımı PDF raporları ve çoklu bölge senkronizasyonu
+- Reklam yok, zorunlu oturum açma yok, %100 çevrimdışı gizlilik garantisi

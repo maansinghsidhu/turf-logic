@@ -1,0 +1,2 @@
+- İyileştirilmiş AI yabani ot tanımlama hızı ve çoklu bölge takibi.
+- Arayüz yerelleştirmesi ve performans optimizasyonları.

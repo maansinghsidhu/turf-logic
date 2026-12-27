@@ -1,0 +1,1 @@
+Versión inicial de TurfLogic: dial esparcidor N-P-K offline, almanaque de preemergentes a 55°F, clave botánica de césped, verificador de seguridad de herbicidas, widget Glance y escáner de malezas Gemini 2.5 Flash AI.
