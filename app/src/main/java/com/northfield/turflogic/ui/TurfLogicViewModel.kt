@@ -398,26 +398,30 @@ class TurfLogicViewModel(application: Application) : AndroidViewModel(applicatio
             return
         }
         viewModelScope.launch {
-            aiState.value = true to aiState.value.second
+            if (photoUri != null) {
+                aiState.value = true to aiState.value.second
+            }
             val analysis = aiIdentifier.identifyFromUri(
                 imageUri = photoUri,
                 activeCultivar = state.activeZone.cultivar(),
                 soilTempF = state.preferences.soilTempF,
             )
             aiState.value = false to analysis
-            dao.upsertWeedLog(
-                WeedLogEntity(
-                    id = UUID.randomUUID().toString(),
-                    zoneId = state.activeZone.id,
-                    weedId = analysis.identifiedName.lowercase().replace(" ", "_"),
-                    weedName = analysis.identifiedName,
-                    confidencePct = analysis.confidencePercent,
-                    recommendedActive = analysis.safeControlOption,
-                    safetyLevelName = analysis.turfSafetyStatus,
-                    notes = analysis.diagnosticClues,
-                    isAiScan = true,
-                ),
-            )
+            runCatching {
+                dao.upsertWeedLog(
+                    WeedLogEntity(
+                        id = UUID.randomUUID().toString(),
+                        zoneId = state.activeZone.id,
+                        weedId = analysis.identifiedName.lowercase().replace(" ", "_"),
+                        weedName = analysis.identifiedName,
+                        confidencePct = analysis.confidencePercent,
+                        recommendedActive = analysis.safeControlOption,
+                        safetyLevelName = analysis.turfSafetyStatus,
+                        notes = analysis.diagnosticClues,
+                        isAiScan = true,
+                    ),
+                )
+            }
         }
     }
 
