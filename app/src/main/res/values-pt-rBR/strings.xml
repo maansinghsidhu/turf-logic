@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TurfLogic</string>
+    <string name="default_zone_name">Gramado da Frente</string>
+
+    <string name="widget_name">Janela do Gramado &amp; Altura de Corte</string>
+    <string name="widget_description">Janela de pré-emergentes do solo ao vivo, faixa de altura de corte e N anual restante.</string>
+    <string name="widget_window_dormant">Dormente — suspender nitrogênio</string>
+    <string name="widget_window_pre_emergent">Pré-emergentes 50–55°F Ideal</string>
+    <string name="widget_window_optimal">Janela ideal do gramado 55–70°F</string>
+    <string name="widget_window_heat_caution">Alerta de estresse térmico 70–84°F</string>
+    <string name="widget_window_lockout">Bloqueio de herbicidas 85°F+</string>
+    <string name="widget_mow_fmt">Cortar a %1$s</string>
+    <string name="widget_n_left_fmt">Restam %1$s</string>
+
+    <string name="shortcut_quick_npk_short">NPK Rápido</string>
+    <string name="shortcut_quick_npk_long">Seletor de Distribuidor NPK Rápido</string>
+
+    <string name="nav_dial">Seletor</string>
+    <string name="nav_almanac">Almanaque</string>
+    <string name="nav_field_key">Chave de Campo</string>
+    <string name="nav_settings">Configurações</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="share_report_chooser">Compartilhar Relatório TurfLogic</string>
+
+    <string name="dial_canvas_a11y">Seletor de taxa de nitrogênio definido para %1$s libras por mil pés quadrados, configuração do distribuidor %2$s</string>
+    <string name="dial_target_n_label">NITROGÊNIO ALVO</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1.000 pés²</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">N Anual: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">SELETOR DO DISTRIBUIDOR</string>
+    <string name="cd_decrease_target_n">Diminuir nitrogênio alvo</string>
+    <string name="cd_increase_target_n">Aumentar nitrogênio alvo</string>
+
+    <string name="soil_gauge_a11y">Medidor de temperatura do solo a %1$d graus Fahrenheit</string>
+
+    <string name="dial_cultivar_label">Cultivar do Gramado &amp; Tamanho</string>
+    <string name="label_lawn_area_sqft">Área do Gramado (pés²)</string>
+    <string name="label_lawn_area_sqm">Área do Gramado (m²)</string>
+    <string name="label_spreader_model">Modelo do Distribuidor</string>
+    <string name="guardrail_exceeded">Limite de N anual excedido (%1$s vs máx. %2$s lb/1k). Reduza a taxa.</string>
+    <string name="guardrail_warning">Aproximando-se do limite de N anual (%1$s lb/1k restantes este ano).</string>
+    <string name="guardrail_ok">Dentro do orçamento de N anual (%1$s lb/1k restantes este ano).</string>
+
+    <string name="metric_total_product">Produto Total</string>
+    <string name="metric_bag_rate">Taxa por Saco</string>
+    <string name="metric_bags_needed">Sacos (Comprar)</string>
+
+    <string name="dial_npk_presets_label">Proporção N-P-K &amp; Peso do Saco</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">Saco (lbs)</string>
+    <string name="label_bag_kg">Saco (kg)</string>
+
+    <string name="btn_log_application">Registrar Aplicação</string>
+    <string name="dialog_log_app_title">Registrar Aplicação no Gramado</string>
+    <string name="label_product_name">Nome do Produto</string>
+    <string name="label_notes_optional">Notas (opcional)</string>
+    <string name="btn_save">Salvar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_done">Concluído</string>
+    <string name="btn_delete">Excluir</string>
+    <string name="cd_close">Fechar</string>
+
+    <string name="almanac_soil_temp_title">Temp. do Solo em 5 Dias &amp; Janela de Pré-emergentes</string>
+    <string name="almanac_calendar_title_fmt">Calendário de 12 Meses — %1$s</string>
+    <string name="almanac_mow_target_fmt">Cortar a %1$s · N Alvo %2$s lb/1k</string>
+    <string name="almanac_history_title">Registro de Aplicações &amp; Relatórios</string>
+    <string name="btn_export_csv">Exportar CSV</string>
+    <string name="btn_export_pdf">PDF com Marca</string>
+    <string name="empty_history_title">Nenhuma Aplicação Registrada</string>
+    <string name="empty_history_desc">Configure sua taxa de distribuidor N-P-K e registre sua primeira aplicação para acompanhar os orçamentos anuais de nitrogênio.</string>
+    <string name="btn_go_to_dial">Abrir Seletor de Distribuidor</string>
+    <string name="cd_delete_application">Excluir entrada de aplicação</string>
+    <string name="dialog_delete_title">Excluir Aplicação?</string>
+    <string name="dialog_delete_body_fmt">Remover %1$s do seu registro sazonal?</string>
+
+    <string name="key_tab_weeds">Segurança de Ervas Daninhas</string>
+    <string name="key_tab_botanical">Chave do Gramado</string>
+    <string name="key_tab_ai_id">ID por IA</string>
+    <string name="key_search_weeds_hint">Buscar ervas daninhas (capim-colchão, tiririca, poa)</string>
+    <string name="key_safety_context_fmt">Verificado contra %1$s a %2$d°F</string>
+    <string name="key_no_weeds_matched">Nenhuma erva daninha corresponde ao seu filtro.</string>
+    <string name="safety_turf_safe">SEGURO PARA GRAMADO</string>
+    <string name="safety_caution_spot">CUIDADO / LOCALIZADO</string>
+    <string name="safety_do_not_apply">NÃO APLICAR</string>
+    <string name="key_recommended_active_fmt">Opção Ativa: %1$s</string>
+    <string name="btn_log_weed_check">Salvar Verificação de Ervas Daninhas</string>
+
+    <string name="botanical_ligule_title">Estrutura da Lígula</string>
+    <string name="botanical_vernation_title">Vernação (Dobra da Folha)</string>
+    <string name="botanical_auricle_title">Aurículas</string>
+    <string name="botanical_habit_title">Hábito de Crescimento</string>
+    <string name="botanical_specs_fmt">Cortar a %1$s pol · Máx. N Anual %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">ID de Ervas Daninhas e Gramado Gemini 2.5 Flash</string>
+    <string name="ai_scanner_desc">Selecione uma foto nítida do gramado via seletor do Android sem permissões para separar capim-colchão, capim-dális, tiririca e Poa annua do gramado desejado.</string>
+    <string name="btn_pick_photo_gemini">Escolher Foto (IA Gemini)</string>
+    <string name="btn_run_sample_ai_check">Executar Varredura Offline</string>
+    <string name="btn_unlock_ai_pro">Desbloquear Scanner de Ervas Daninhas AI (Pro)</string>
+    <string name="ai_analyzing_label">Analisando traços das folhas e segurança...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro Ativo</string>
+    <string name="settings_free_active">TurfLogic Gratuito (Núcleo Offline)</string>
+    <string name="btn_manage_pro">Ver Plano Pro</string>
+    <string name="btn_upgrade_pro">Atualizar para TurfLogic Pro</string>
+    <string name="settings_pro_preview_title">Teste / Depuração de Prévia Pro</string>
+    <string name="settings_pro_preview_desc">Alternar prévia Pro local para verificação offline</string>
+    <string name="settings_zones_title">Zonas do Gramado</string>
+    <string name="btn_add_zone">Adicionar Zona</string>
+    <string name="cd_delete_zone">Excluir zona</string>
+    <string name="settings_sync_title">Backup em Nuvem &amp; Sincronização Multizona</string>
+    <string name="btn_google_sign_in">Login com Google</string>
+    <string name="btn_sign_out">Sair</string>
+    <string name="btn_sync_now">Sincronizar Agora</string>
+    <string name="settings_display_title">Unidades &amp; Exibição</string>
+    <string name="settings_metric_units">Unidades Métricas (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Cor Dinâmica Material You</string>
+    <string name="settings_privacy_title">Garantia de Privacidade Offline-First</string>
+    <string name="settings_privacy_desc" formatted="false">Sem anúncios, sem login forçado, sem permissões sensíveis. Cálculos N-P-K, chaves botânicas e checagens rodam 100% offline.</string>
+    <string name="dialog_add_zone_title">Adicionar Zona do Gramado</string>
+    <string name="label_zone_name">Nome da Zona (ex. Quintal)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">ID de Ervas Daninhas por IA, Sincronização &amp; PDFs para HOA</string>
+    <string name="paywall_benefit_ai">Identificação multimodal de ervas daninhas por Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_zones">Gramados multizona ilimitados e distribuidores personalizados</string>
+    <string name="paywall_benefit_pdf">Relatórios em PDF com marca para cuidados com o gramado</string>
+    <string name="paywall_benefit_sync">Backup em nuvem criptografado via Login do Google</string>
+    <string name="paywall_best_value">MELHOR VALOR</string>
+    <string name="paywall_select_plan">Escolher</string>
+    <string name="paywall_restore">Restaurar Compras</string>
+    <string name="paywall_continue_free">Continuar Grátis</string>
+</resources>

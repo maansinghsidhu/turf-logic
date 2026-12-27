@@ -1,0 +1,1 @@
+Première version de TurfLogic : cadran d'épandage N-P-K hors ligne, almanach de pré-émergence à 55°F, clé botanique, vérificateur de sécurité des herbicides, widget Glance et scanner IA Gemini 2.5 Flash.

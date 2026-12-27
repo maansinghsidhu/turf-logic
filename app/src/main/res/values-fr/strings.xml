@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TurfLogic</string>
+    <string name="default_zone_name">Pelouse avant</string>
+
+    <string name="widget_name">Fenêtre de gazon &amp; Hauteur de coupe</string>
+    <string name="widget_description">Fenêtre de pré-émergence du sol en direct, plage de hauteur de coupe et N annuel restant.</string>
+    <string name="widget_window_dormant">Dormant — suspendre l\'azote</string>
+    <string name="widget_window_pre_emergent">Pré-émergents 50–55°F Idéal</string>
+    <string name="widget_window_optimal">Fenêtre de gazon optimale 55–70°F</string>
+    <string name="widget_window_heat_caution">Alerte stress thermique 70–84°F</string>
+    <string name="widget_window_lockout">Verrouillage des herbicides 85°F+</string>
+    <string name="widget_mow_fmt">Tondre à %1$s</string>
+    <string name="widget_n_left_fmt">Reste %1$s</string>
+
+    <string name="shortcut_quick_npk_short">NPK rapide</string>
+    <string name="shortcut_quick_npk_long">Cadran d\'épandage NPK rapide</string>
+
+    <string name="nav_dial">Cadran</string>
+    <string name="nav_almanac">Almanach</string>
+    <string name="nav_field_key">Clé de terrain</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="share_report_chooser">Partager le rapport TurfLogic</string>
+
+    <string name="dial_canvas_a11y">Cadran de taux d\'azote réglé sur %1$s livres par mille pieds carrés, réglage d\'épandeur %2$s</string>
+    <string name="dial_target_n_label">AZOTE CIBLE</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1 000 pi²</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">N annuel : %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">CADRAN D\'ÉPANDEUR</string>
+    <string name="cd_decrease_target_n">Diminuer l\'azote cible</string>
+    <string name="cd_increase_target_n">Augmenter l\'azote cible</string>
+
+    <string name="soil_gauge_a11y">Jauge de température du sol à %1$d degrés Fahrenheit</string>
+
+    <string name="dial_cultivar_label">Cultivar de gazon &amp; Taille</string>
+    <string name="label_lawn_area_sqft">Surface de pelouse (pi²)</string>
+    <string name="label_lawn_area_sqm">Surface de pelouse (m²)</string>
+    <string name="label_spreader_model">Modèle de trémie d\'épandeur</string>
+    <string name="guardrail_exceeded">Plafond de N annuel dépassé (%1$s vs max %2$s lb/1k). Réduisez le taux.</string>
+    <string name="guardrail_warning">Approche du plafond de N annuel (%1$s lb/1k restants cette année).</string>
+    <string name="guardrail_ok">Dans le budget de N annuel (%1$s lb/1k restants cette année).</string>
+
+    <string name="metric_total_product">Produit total</string>
+    <string name="metric_bag_rate">Taux par sac</string>
+    <string name="metric_bags_needed">Sacs (À acheter)</string>
+
+    <string name="dial_npk_presets_label">Ratio d\'engrais N-P-K &amp; Poids du sac</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">Sac (lbs)</string>
+    <string name="label_bag_kg">Sac (kg)</string>
+
+    <string name="btn_log_application">Enregistrer l\'application</string>
+    <string name="dialog_log_app_title">Enregistrer l\'application sur le gazon</string>
+    <string name="label_product_name">Nom du produit</string>
+    <string name="label_notes_optional">Notes (facultatif)</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="btn_done">Terminé</string>
+    <string name="btn_delete">Supprimer</string>
+    <string name="cd_close">Fermer</string>
+
+    <string name="almanac_soil_temp_title">Temp. du sol à 5 jours &amp; Fenêtre de pré-émergence</string>
+    <string name="almanac_calendar_title_fmt">Calendrier sur 12 mois — %1$s</string>
+    <string name="almanac_mow_target_fmt">Tondre à %1$s · N cible %2$s lb/1k</string>
+    <string name="almanac_history_title">Historique des applications &amp; Rapports</string>
+    <string name="btn_export_csv">Exporter CSV</string>
+    <string name="btn_export_pdf">PDF personnalisé</string>
+    <string name="empty_history_title">Aucune application enregistrée</string>
+    <string name="empty_history_desc">Configurez votre taux d\'épandage N-P-K et enregistrez votre première application pour suivre vos budgets annuels d\'azote.</string>
+    <string name="btn_go_to_dial">Ouvrir le cadran d\'épandage</string>
+    <string name="cd_delete_application">Supprimer l\'entrée d\'application</string>
+    <string name="dialog_delete_title">Supprimer l\'application ?</string>
+    <string name="dialog_delete_body_fmt">Retirer %1$s de votre historique saisonnier ?</string>
+
+    <string name="key_tab_weeds">Sécurité des mauvaises herbes</string>
+    <string name="key_tab_botanical">Clé du gazon</string>
+    <string name="key_tab_ai_id">ID Photo IA</string>
+    <string name="key_search_weeds_hint">Rechercher des mauvaises herbes (digitaire, souchet, poa)</string>
+    <string name="key_safety_context_fmt">Vérifié par rapport à %1$s à %2$d°F</string>
+    <string name="key_no_weeds_matched">Aucune mauvaise herbe ne correspond à votre filtre.</string>
+    <string name="safety_turf_safe">SÛR POUR LE GAZON</string>
+    <string name="safety_caution_spot">ATTENTION / LOCALISÉ</string>
+    <string name="safety_do_not_apply">NE PAS APPLIQUER</string>
+    <string name="key_recommended_active_fmt">Option active : %1$s</string>
+    <string name="btn_log_weed_check">Enregistrer le contrôle des mauvaises herbes</string>
+
+    <string name="botanical_ligule_title">Structure de la ligule</string>
+    <string name="botanical_vernation_title">Vernation (Pli de la feuille)</string>
+    <string name="botanical_auricle_title">Oreillettes</string>
+    <string name="botanical_habit_title">Habitude de croissance</string>
+    <string name="botanical_specs_fmt">Tondre à %1$s po · Max N annuel %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Identification de mauvaises herbes Gemini 2.5 Flash</string>
+    <string name="ai_scanner_desc">Sélectionnez une photo nette de pelouse via le sélecteur Android sans permission pour séparer la digitaire, le paspalum, le souchet et la Poa annua du gazon souhaité.</string>
+    <string name="btn_pick_photo_gemini">Choisir une photo (IA Gemini)</string>
+    <string name="btn_run_sample_ai_check">Exécuter l\'analyse hors ligne</string>
+    <string name="btn_unlock_ai_pro">Déverrouiller le scanner d\'herbes AI (Pro)</string>
+    <string name="ai_analyzing_label">Analyse des traits foliaires et sécurité du gazon...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro actif</string>
+    <string name="settings_free_active">TurfLogic Gratuit (Noyau hors ligne)</string>
+    <string name="btn_manage_pro">Voir le plan Pro</string>
+    <string name="btn_upgrade_pro">Passer à TurfLogic Pro</string>
+    <string name="settings_pro_preview_title">Test / Débogage aperçu Pro</string>
+    <string name="settings_pro_preview_desc">Basculer l\'aperçu Pro local pour vérification hors ligne</string>
+    <string name="settings_zones_title">Zones de pelouse</string>
+    <string name="btn_add_zone">Ajouter une zone</string>
+    <string name="cd_delete_zone">Supprimer la zone</string>
+    <string name="settings_sync_title">Sauvegarde cloud &amp; Sync multizone</string>
+    <string name="btn_google_sign_in">Connexion Google</string>
+    <string name="btn_sign_out">Se déconnecter</string>
+    <string name="btn_sync_now">Synchroniser maintenant</string>
+    <string name="settings_display_title">Unités &amp; Affichage</string>
+    <string name="settings_metric_units">Unités métriques (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Couleur dynamique Material You</string>
+    <string name="settings_privacy_title">Garantie de confidentialité offline-first</string>
+    <string name="settings_privacy_desc" formatted="false">Zéro publicité, zéro connexion forcée, zéro permission sensible. Les calculs N-P-K et clés botaniques fonctionnent 100% hors ligne.</string>
+    <string name="dialog_add_zone_title">Ajouter une zone de pelouse</string>
+    <string name="label_zone_name">Nom de la zone (ex. Jardin arrière)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">ID d\'herbes par IA, sync multizone &amp; rapports PDF pour HOA</string>
+    <string name="paywall_benefit_ai">Identification multimodale des mauvaises herbes par Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_zones">Pelouses multizones illimitées et suivi d\'épandeurs personnalisés</string>
+    <string name="paywall_benefit_pdf">Rapports PDF personnalisés de soins du gazon et nutriments</string>
+    <string name="paywall_benefit_sync">Sauvegarde cloud chiffrée multi-appareils via Google</string>
+    <string name="paywall_best_value">MEILLEURE VALEUR</string>
+    <string name="paywall_select_plan">Choisir</string>
+    <string name="paywall_restore">Restaurer les achats</string>
+    <string name="paywall_continue_free">Continuer Gratuitement</string>
+</resources>

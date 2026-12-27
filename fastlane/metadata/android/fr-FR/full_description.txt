@@ -1,0 +1,10 @@
+TurfLogic est votre poste de travail agronome professionnel hors ligne conçu pour calculer les taux exacts d'engrais N-P-K, suivre les budgets annuels d'azote, chronométrer les fenêtres de pré-émergence du sol à 55°F / 70°F et vérifier la sécurité des herbicides sélectifs.
+
+CARACTÉRISTIQUES PRINCIPALES :
+- Cadran d'épandage N-P-K interactif : Cadran rotatif calculant le poids exact des sacs, les taux de produits, le nombre de sacs et les réglages d'épandeur (Scotts, Echo, Lesco, EarthWay) avec plafonds de N annuels.
+- Almanach de température du sol & Calendrier : Hauteurs de tonte adaptées, alertes de digitaire au printemps (55°F), Poa annua en automne (70°F) et verrouillage herbicide (85°F+).
+- Clé botanique & Matrice de sécurité : Filtrez les graminées par ligule, vernation, oreillettes et port avec contrôles de sécurité.
+- Superpouvoirs Android : Widget Glance de fenêtre saisonnière sur l'écran d'accueil et raccourcis Quick NPK.
+- TurfLogic Pro : Identification multimodale des mauvaises herbes par Gemini 2.5 Flash via sélecteur Android sans permission, suivi multizone illimité, rapports PDF et sauvegarde Google.
+
+Zéro publicité, zéro connexion forcée, zéro permission sensible. Les calculs N-P-K fonctionnent 100% hors ligne.

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_zone_name">Rumput Depan</string>
+
+    <string name="widget_name">Jendela Rumput &amp; Tinggi Pemotongan</string>
+    <string name="widget_description">Jendela tanah pra-tumbuh langsung, kisaran tinggi pemotongan, dan sisa N tahunan.</string>
+    <string name="widget_window_dormant">Dorman — tunda nitrogen</string>
+    <string name="widget_window_pre_emergent">50–55°F Utama Pra-Tumbuh</string>
+    <string name="widget_window_optimal">55–70°F Jendela Rumput Optimal</string>
+    <string name="widget_window_heat_caution">70–84°F Pengawasan Stres Panas</string>
+    <string name="widget_window_lockout">85°F+ Penguncian Herbisida</string>
+    <string name="widget_mow_fmt">Potong %1$s</string>
+    <string name="widget_n_left_fmt">%1$s tersisa</string>
+
+    <string name="shortcut_quick_npk_short">NPK Cepat</string>
+    <string name="shortcut_quick_npk_long">Dial Penebar NPK Cepat</string>
+
+    <string name="nav_dial">Dial</string>
+    <string name="nav_almanac">Almanak</string>
+    <string name="nav_field_key">Kunci Lapangan</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <string name="share_report_chooser">Bagikan Laporan TurfLogic</string>
+
+    <string name="dial_canvas_a11y">Dial takaran nitrogen diatur ke %1$s pon per seribu kaki persegi, pengaturan penebar %2$s</string>
+    <string name="dial_target_n_label">NITROGEN TARGET</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1.000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">N Tahunan: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">DIAL PENEBAR</string>
+    <string name="cd_decrease_target_n">Kurangi target nitrogen</string>
+    <string name="cd_increase_target_n">Tingkatkan target nitrogen</string>
+
+    <string name="soil_gauge_a11y">Pengukur suhu tanah pada %1$d derajat Fahrenheit</string>
+
+    <string name="dial_cultivar_label">Kultivar Rumput &amp; Ukuran Rumput</string>
+    <string name="label_lawn_area_sqft">Area Rumput (sq ft)</string>
+    <string name="label_lawn_area_sqm">Area Rumput (m²)</string>
+    <string name="label_spreader_model">Model Corong Penebar</string>
+    <string name="guardrail_exceeded">Batas N tahunan terlampaui (%1$s vs maks %2$s lb/1k). Kurangi takaran.</string>
+    <string name="guardrail_warning">Mendekati batas N tahunan (%1$s lb/1k tersisa tahun ini).</string>
+    <string name="guardrail_ok">Dalam anggaran N tahunan (%1$s lb/1k tersisa tahun ini).</string>
+
+    <string name="metric_total_product">Total Produk</string>
+    <string name="metric_bag_rate">Takaran Kantong</string>
+    <string name="metric_bags_needed">Kantong (Beli)</string>
+
+    <string name="dial_npk_presets_label">Rasio Pupuk N-P-K &amp; Berat Kantong</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">Kantong (lbs)</string>
+    <string name="label_bag_kg">Kantong (kg)</string>
+
+    <string name="btn_log_application">Catat Aplikasi</string>
+    <string name="dialog_log_app_title">Catat Aplikasi Rumput</string>
+    <string name="label_product_name">Nama Produk</string>
+    <string name="label_notes_optional">Catatan (opsional)</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_done">Selesai</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="cd_close">Tutup</string>
+
+    <string name="almanac_soil_temp_title">Suhu Tanah 5 Hari &amp; Jendela Pra-Tumbuh</string>
+    <string name="almanac_calendar_title_fmt">Kalender 12 Bulan — %1$s</string>
+    <string name="almanac_mow_target_fmt">Potong %1$s · Target N %2$s lb/1k</string>
+    <string name="almanac_history_title">Catatan Aplikasi &amp; Laporan</string>
+    <string name="btn_export_csv">Ekspor CSV</string>
+    <string name="btn_export_pdf">PDF Bermerek</string>
+    <string name="empty_history_title">Belum Ada Aplikasi Tercatat</string>
+    <string name="empty_history_desc">Dial takaran penebar N-P-K Anda dan catat aplikasi pertama Anda untuk melacak anggaran nitrogen tahunan.</string>
+    <string name="btn_go_to_dial">Buka Dial Penebar</string>
+    <string name="cd_delete_application">Hapus entri aplikasi</string>
+    <string name="dialog_delete_title">Hapus Aplikasi?</string>
+    <string name="dialog_delete_body_fmt">Hapus %1$s dari catatan musiman Anda?</string>
+
+    <string name="key_tab_weeds">Keamanan Gulma</string>
+    <string name="key_tab_botanical">Kunci Rumput</string>
+    <string name="key_tab_ai_id">ID Foto AI</string>
+    <string name="key_search_weeds_hint">Cari gulma (crabgrass, teki, poa)</string>
+    <string name="key_safety_context_fmt">Dicek terhadap %1$s pada %2$d°F</string>
+    <string name="key_no_weeds_matched">Tidak ada gulma yang cocok dengan filter Anda.</string>
+    <string name="safety_turf_safe">AMAN UNTUK RUMPUT</string>
+    <string name="safety_caution_spot">PERHATIAN / TITIK</string>
+    <string name="safety_do_not_apply">JANGAN APLIKASIKAN</string>
+    <string name="key_recommended_active_fmt">Opsi Aktif: %1$s</string>
+    <string name="btn_log_weed_check">Simpan Pemeriksaan Gulma</string>
+
+    <string name="botanical_ligule_title">Struktur Ligula</string>
+    <string name="botanical_vernation_title">Vernasi (Lipatan Helai Daun)</string>
+    <string name="botanical_auricle_title">Aurikel</string>
+    <string name="botanical_habit_title">Kebiasaan Tumbuh</string>
+    <string name="botanical_specs_fmt">Potong %1$s in · Maks N Tahunan %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Identifikasi Gulma &amp; Rumput Gemini 2.5 Flash AI</string>
+    <string name="ai_scanner_desc">Pilih foto rumput yang jelas melalui Pemilih Foto Android tanpa izin khusus untuk memisahkan crabgrass, dallisgrass, teki, dan Poa annua dari rumput yang diinginkan.</string>
+    <string name="btn_pick_photo_gemini">Pilih Foto Rumput (Gemini AI)</string>
+    <string name="btn_run_sample_ai_check">Jalankan Pemindaian Pratinjau Offline</string>
+    <string name="btn_unlock_ai_pro">Buka Pemindai Gulma AI (Pro)</string>
+    <string name="ai_analyzing_label">Menganalisis sifat daun &amp; keamanan rumput...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro Aktif</string>
+    <string name="settings_free_active">TurfLogic Gratis (Inti Offline)</string>
+    <string name="btn_manage_pro">Lihat Paket Pro</string>
+    <string name="btn_upgrade_pro">Tingkatkan ke TurfLogic Pro</string>
+    <string name="settings_pro_preview_title">Uji / Debug Pratinjau Pro</string>
+    <string name="settings_pro_preview_desc">Alihkan pratinjau Pro lokal untuk verifikasi offline</string>
+    <string name="settings_zones_title">Zona Rumput</string>
+    <string name="btn_add_zone">Tambah Zona</string>
+    <string name="cd_delete_zone">Hapus zona</string>
+    <string name="settings_sync_title">Cadangan Cloud &amp; Sinkronisasi Multi-Zona Opsional</string>
+    <string name="btn_google_sign_in">Masuk dengan Google</string>
+    <string name="btn_sign_out">Keluar</string>
+    <string name="btn_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_display_title">Unit &amp; Tampilan</string>
+    <string name="settings_metric_units">Unit Metrik (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_privacy_title">Jaminan Privasi Mengutamakan Offline</string>
+    <string name="settings_privacy_desc" formatted="false">Tanpa iklan, tanpa paksaan masuk, tanpa izin sensitif. Matematika N-P-K inti, kunci botani, dan pemeriksaan herbisida berjalan 100% offline.</string>
+    <string name="dialog_add_zone_title">Tambah Zona Rumput</string>
+    <string name="label_zone_name">Nama Zona (mis. Halaman Belakang)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">ID Gulma AI, Sinkronisasi Multi-Zona &amp; Laporan PDF HOA Bermerek</string>
+    <string name="paywall_benefit_ai">ID foto gulma &amp; rumput multimodal Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_zones">Lahan multi-zona tak terbatas &amp; pelacakan penebar kustom</string>
+    <string name="paywall_benefit_pdf">Laporan PDF Perawatan Rumput &amp; Rencana Nutrisi bermerek</string>
+    <string name="paywall_benefit_sync">Cadangan cloud multi-perangkat terenkripsi via Masuk Google</string>
+    <string name="paywall_best_value">NILAI TERBAIK</string>
+    <string name="paywall_select_plan">Pilih</string>
+    <string name="paywall_restore">Pulihkan Pembelian</string>
+    <string name="paywall_continue_free">Lanjutkan Gratis</string>
+</resources>

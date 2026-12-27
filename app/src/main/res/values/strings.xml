@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TurfLogic</string>
+    <string name="default_zone_name">Front Lawn</string>
+
+    <string name="widget_name">Turf Window &amp; Mow Height</string>
+    <string name="widget_description">Live pre-emergent soil window, mow height band, and remaining annual N.</string>
+    <string name="widget_window_dormant">Dormant — hold nitrogen</string>
+    <string name="widget_window_pre_emergent">50–55°F Pre-Emergent Prime</string>
+    <string name="widget_window_optimal">55–70°F Optimal Turf Window</string>
+    <string name="widget_window_heat_caution">70–84°F Heat Stress Watch</string>
+    <string name="widget_window_lockout">85°F+ Herbicide Lockout</string>
+    <string name="widget_mow_fmt">Mow %1$s</string>
+    <string name="widget_n_left_fmt">%1$s left</string>
+
+    <string name="shortcut_quick_npk_short">Quick NPK</string>
+    <string name="shortcut_quick_npk_long">Quick NPK Spreader Dial</string>
+
+    <string name="nav_dial">Dial</string>
+    <string name="nav_almanac">Almanac</string>
+    <string name="nav_field_key">Field Key</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="share_report_chooser">Share TurfLogic Report</string>
+
+    <string name="dial_canvas_a11y">Nitrogen rate dial set to %1$s pounds per thousand square feet, spreader setting %2$s</string>
+    <string name="dial_target_n_label">TARGET NITROGEN</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1,000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">Annual N: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">SPREADER DIAL</string>
+    <string name="cd_decrease_target_n">Decrease target nitrogen</string>
+    <string name="cd_increase_target_n">Increase target nitrogen</string>
+
+    <string name="soil_gauge_a11y">Soil temperature gauge at %1$d degrees Fahrenheit</string>
+
+    <string name="dial_cultivar_label">Turfgrass Cultivar &amp; Lawn Size</string>
+    <string name="label_lawn_area_sqft">Lawn Area (sq ft)</string>
+    <string name="label_lawn_area_sqm">Lawn Area (m²)</string>
+    <string name="label_spreader_model">Spreader Hopper Model</string>
+    <string name="guardrail_exceeded">Annual N cap exceeded (%1$s vs %2$s lb/1k max). Reduce rate.</string>
+    <string name="guardrail_warning">Approaching annual N cap (%1$s lb/1k remaining this year).</string>
+    <string name="guardrail_ok">Within annual N budget (%1$s lb/1k remaining this year).</string>
+
+    <string name="metric_total_product">Total Product</string>
+    <string name="metric_bag_rate">Bag Rate</string>
+    <string name="metric_bags_needed">Bags (Buy)</string>
+
+    <string name="dial_npk_presets_label">N-P-K Fertilizer Ratio &amp; Bag Weight</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">Bag (lbs)</string>
+    <string name="label_bag_kg">Bag (kg)</string>
+
+    <string name="btn_log_application">Log Application</string>
+    <string name="dialog_log_app_title">Log Lawn Application</string>
+    <string name="label_product_name">Product Name</string>
+    <string name="label_notes_optional">Notes (optional)</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_done">Done</string>
+    <string name="btn_delete">Delete</string>
+    <string name="cd_close">Close</string>
+
+    <string name="almanac_soil_temp_title">5-Day Soil Temp &amp; Pre-Emergent Window</string>
+    <string name="almanac_calendar_title_fmt">12-Month Calendar — %1$s</string>
+    <string name="almanac_mow_target_fmt">Mow %1$s · Target N %2$s lb/1k</string>
+    <string name="almanac_history_title">Application Log &amp; Reports</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="btn_export_pdf">Branded PDF</string>
+    <string name="empty_history_title">No Applications Logged Yet</string>
+    <string name="empty_history_desc">Dial your N-P-K spreader rate and log your first application to track annual nitrogen budgets.</string>
+    <string name="btn_go_to_dial">Open Spreader Dial</string>
+    <string name="cd_delete_application">Delete application entry</string>
+    <string name="dialog_delete_title">Delete Application?</string>
+    <string name="dialog_delete_body_fmt">Remove %1$s from your seasonal log?</string>
+
+    <string name="key_tab_weeds">Weed Safety</string>
+    <string name="key_tab_botanical">Turf Key</string>
+    <string name="key_tab_ai_id">AI Photo ID</string>
+    <string name="key_search_weeds_hint">Search weeds (crabgrass, nutsedge, poa)</string>
+    <string name="key_safety_context_fmt">Checked against %1$s at %2$d°F</string>
+    <string name="key_no_weeds_matched">No weeds match your current filter.</string>
+    <string name="safety_turf_safe">TURF-SAFE</string>
+    <string name="safety_caution_spot">CAUTION / SPOT</string>
+    <string name="safety_do_not_apply">DO NOT APPLY</string>
+    <string name="key_recommended_active_fmt">Active Option: %1$s</string>
+    <string name="btn_log_weed_check">Save Weed Check</string>
+
+    <string name="botanical_ligule_title">Ligule Structure</string>
+    <string name="botanical_vernation_title">Vernation (Blade Fold)</string>
+    <string name="botanical_auricle_title">Auricles</string>
+    <string name="botanical_habit_title">Growth Habit</string>
+    <string name="botanical_specs_fmt">Mow %1$s in · Annual N Max %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Gemini 2.5 Flash Weed &amp; Turf ID</string>
+    <string name="ai_scanner_desc">Select a clear lawn photo via the zero-permission Android Photo Picker to separate crabgrass, dallisgrass, nutsedge, and Poa annua from desirable turf.</string>
+    <string name="btn_pick_photo_gemini">Pick Lawn Photo (Gemini AI)</string>
+    <string name="btn_run_sample_ai_check">Run Offline Preview Scan</string>
+    <string name="btn_unlock_ai_pro">Unlock AI Weed Scanner (Pro)</string>
+    <string name="ai_analyzing_label">Analyzing leaf traits &amp; turf safety...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro Active</string>
+    <string name="settings_free_active">TurfLogic Free (Offline Core)</string>
+    <string name="btn_manage_pro">View Pro Plan</string>
+    <string name="btn_upgrade_pro">Upgrade to TurfLogic Pro</string>
+    <string name="settings_pro_preview_title">Test / Debug Pro Preview</string>
+    <string name="settings_pro_preview_desc">Toggle local Pro preview for offline verification</string>
+    <string name="settings_zones_title">Lawn Zones</string>
+    <string name="btn_add_zone">Add Zone</string>
+    <string name="cd_delete_zone">Delete zone</string>
+    <string name="settings_sync_title">Optional Cloud Backup &amp; Multi-Zone Sync</string>
+    <string name="btn_google_sign_in">Google Sign-In</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="btn_sync_now">Sync Now</string>
+    <string name="settings_display_title">Units &amp; Display</string>
+    <string name="settings_metric_units">Metric Units (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_privacy_title">Offline-First Privacy Guarantee</string>
+    <string name="settings_privacy_desc" formatted="false">Zero ads, zero forced login, zero sensitive permissions. Core N-P-K math, botanical keys, and herbicide checks run 100% offline.</string>
+    <string name="dialog_add_zone_title">Add Lawn Zone</string>
+    <string name="label_zone_name">Zone Name (e.g. Back Yard)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">AI Weed ID, Multi-Zone Sync &amp; Branded HOA PDF Plans</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash multimodal weed &amp; turfgrass photo ID</string>
+    <string name="paywall_benefit_zones">Unlimited multi-zone lawns &amp; custom spreader tracking</string>
+    <string name="paywall_benefit_pdf">Branded Lawn Care &amp; Nutrient Plan PDF reports</string>
+    <string name="paywall_benefit_sync">Encrypted multi-device cloud backup via Google Sign-In</string>
+    <string name="paywall_best_value">BEST VALUE</string>
+    <string name="paywall_select_plan">Choose</string>
+    <string name="paywall_restore">Restore Purchases</string>
+    <string name="paywall_continue_free">Continue Free</string>
+</resources>

@@ -1,0 +1,1 @@
+Initial release of TurfLogic: offline N-P-K spreader dial, 55°F pre-emergent soil almanac, botanical turf key, selective-herbicide safety checker, home-screen Glance widget, and Gemini 2.5 Flash AI weed scanner.

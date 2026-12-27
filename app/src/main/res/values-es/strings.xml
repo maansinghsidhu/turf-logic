@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TurfLogic</string>
+    <string name="default_zone_name">Césped delantero</string>
+
+    <string name="widget_name">Ventana de césped y altura de corte</string>
+    <string name="widget_description">Ventana de preemergentes de suelo en vivo, banda de altura de corte y N anual restante.</string>
+    <string name="widget_window_dormant">Latente — suspender nitrógeno</string>
+    <string name="widget_window_pre_emergent">Preemergentes 50–55°F Ideal</string>
+    <string name="widget_window_optimal">Ventana de césped óptima 55–70°F</string>
+    <string name="widget_window_heat_caution">Alerta de estrés térmico 70–84°F</string>
+    <string name="widget_window_lockout">Bloqueo de herbicidas 85°F+</string>
+    <string name="widget_mow_fmt">Cortar a %1$s</string>
+    <string name="widget_n_left_fmt">Queda %1$s</string>
+
+    <string name="shortcut_quick_npk_short">NPK rápido</string>
+    <string name="shortcut_quick_npk_long">Dial esparcidor NPK rápido</string>
+
+    <string name="nav_dial">Dial</string>
+    <string name="nav_almanac">Almanaque</string>
+    <string name="nav_field_key">Clave de campo</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="share_report_chooser">Compartir informe TurfLogic</string>
+
+    <string name="dial_canvas_a11y">Dial de tasa de nitrógeno establecido en %1$s libras por mil pies cuadrados, configuración de esparcidor %2$s</string>
+    <string name="dial_target_n_label">NITRÓGENO OBJETIVO</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1,000 pies²</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">N anual: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">DIAL ESPARCIÓDOR</string>
+    <string name="cd_decrease_target_n">Disminuir nitrógeno objetivo</string>
+    <string name="cd_increase_target_n">Aumentar nitrógeno objetivo</string>
+
+    <string name="soil_gauge_a11y">Medidor de temperatura del suelo a %1$d grados Fahrenheit</string>
+
+    <string name="dial_cultivar_label">Cultivar de césped y tamaño</string>
+    <string name="label_lawn_area_sqft">Área de césped (pies²)</string>
+    <string name="label_lawn_area_sqm">Área de césped (m²)</string>
+    <string name="label_spreader_model">Modelo de tolva esparcidora</string>
+    <string name="guardrail_exceeded">Límite de N anual excedido (%1$s vs máx. %2$s lb/1k). Reduzca la tasa.</string>
+    <string name="guardrail_warning">Acercándose al límite de N anual (%1$s lb/1k restantes este año).</string>
+    <string name="guardrail_ok">Dentro del presupuesto de N anual (%1$s lb/1k restantes este año).</string>
+
+    <string name="metric_total_product">Producto total</string>
+    <string name="metric_bag_rate">Tasa por bolsa</string>
+    <string name="metric_bags_needed">Bolsas (Comprar)</string>
+
+    <string name="dial_npk_presets_label">Relación de fertilizante N-P-K y peso de bolsa</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">Bolsa (lbs)</string>
+    <string name="label_bag_kg">Bolsa (kg)</string>
+
+    <string name="btn_log_application">Registrar aplicación</string>
+    <string name="dialog_log_app_title">Registrar aplicación en césped</string>
+    <string name="label_product_name">Nombre del producto</string>
+    <string name="label_notes_optional">Notas (opcional)</string>
+    <string name="btn_save">Guardar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_done">Listo</string>
+    <string name="btn_delete">Eliminar</string>
+    <string name="cd_close">Cerrar</string>
+
+    <string name="almanac_soil_temp_title">Temp. del suelo a 5 días y ventana de preemergentes</string>
+    <string name="almanac_calendar_title_fmt">Calendario de 12 meses — %1$s</string>
+    <string name="almanac_mow_target_fmt">Cortar a %1$s · N objetivo %2$s lb/1k</string>
+    <string name="almanac_history_title">Registro de aplicaciones e informes</string>
+    <string name="btn_export_csv">Exportar CSV</string>
+    <string name="btn_export_pdf">PDF con marca</string>
+    <string name="empty_history_title">Aún no hay aplicaciones registradas</string>
+    <string name="empty_history_desc">Configure su tasa de esparcidor N-P-K y registre su primera aplicación para realizar un seguimiento de los presupuestos anuales de nitrógeno.</string>
+    <string name="btn_go_to_dial">Abrir dial esparcidor</string>
+    <string name="cd_delete_application">Eliminar entrada de aplicación</string>
+    <string name="dialog_delete_title">¿Eliminar aplicación?</string>
+    <string name="dialog_delete_body_fmt">¿Eliminar %1$s de su registro estacional?</string>
+
+    <string name="key_tab_weeds">Seguridad de malezas</string>
+    <string name="key_tab_botanical">Clave de césped</string>
+    <string name="key_tab_ai_id">Identificación por IA</string>
+    <string name="key_search_weeds_hint">Buscar malezas (digitaria, coquillo, poa)</string>
+    <string name="key_safety_context_fmt">Verificado contra %1$s a %2$d°F</string>
+    <string name="key_no_weeds_matched">Ninguna maleza coincide con su filtro actual.</string>
+    <string name="safety_turf_safe">SEGURO PARA CÉSPED</string>
+    <string name="safety_caution_spot">PRECAUCIÓN / ZONA</string>
+    <string name="safety_do_not_apply">NO APLICAR</string>
+    <string name="key_recommended_active_fmt">Opción activa: %1$s</string>
+    <string name="btn_log_weed_check">Guardar control de malezas</string>
+
+    <string name="botanical_ligule_title">Estructura de la lígula</string>
+    <string name="botanical_vernation_title">Vernación (Doble hoja)</string>
+    <string name="botanical_auricle_title">Aurículas</string>
+    <string name="botanical_habit_title">Hábito de crecimiento</string>
+    <string name="botanical_specs_fmt">Cortar a %1$s pulg. · Máx. N anual %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Identificación de malezas y césped Gemini 2.5 Flash</string>
+    <string name="ai_scanner_desc">Seleccione una foto clara del césped mediante el Selector de Fotos de Android sin permisos para separar la digitaria, pasto de collar, coquillo y Poa annua del césped deseado.</string>
+    <string name="btn_pick_photo_gemini">Elegir foto de césped (IA Gemini)</string>
+    <string name="btn_run_sample_ai_check">Ejecutar escaneo de vista previa sin conexión</string>
+    <string name="btn_unlock_ai_pro">Desbloquear escáner de malezas AI (Pro)</string>
+    <string name="ai_analyzing_label">Analizando rasgos de hojas y seguridad del césped...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro activo</string>
+    <string name="settings_free_active">TurfLogic Gratis (Núcleo sin conexión)</string>
+    <string name="btn_manage_pro">Ver plan Pro</string>
+    <string name="btn_upgrade_pro">Actualizar a TurfLogic Pro</string>
+    <string name="settings_pro_preview_title">Prueba / Depuración de vista previa Pro</string>
+    <string name="settings_pro_preview_desc">Alternar vista previa Pro local para verificación sin conexión</string>
+    <string name="settings_zones_title">Zonas de césped</string>
+    <string name="btn_add_zone">Añadir zona</string>
+    <string name="cd_delete_zone">Eliminar zona</string>
+    <string name="settings_sync_title">Copia de seguridad en la nube y sincronización</string>
+    <string name="btn_google_sign_in">Iniciar sesión con Google</string>
+    <string name="btn_sign_out">Cerrar sesión</string>
+    <string name="btn_sync_now">Sincronizar ahora</string>
+    <string name="settings_display_title">Unidades y visualización</string>
+    <string name="settings_metric_units">Unidades métricas (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Color dinámico Material You</string>
+    <string name="settings_privacy_title">Garantía de privacidad offline-first</string>
+    <string name="settings_privacy_desc" formatted="false">Sin anuncios, sin inicio de sesión forzado, sin permisos sensibles. Las matemáticas N-P-K, claves botánicas y controles de herbicidas funcionan 100% sin conexión.</string>
+    <string name="dialog_add_zone_title">Añadir zona de césped</string>
+    <string name="label_zone_name">Nombre de zona (ej. Patio trasero)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">Identificación de malezas por IA, sincronización multizona y PDFs para HOA</string>
+    <string name="paywall_benefit_ai">Identificación multimodal de malezas y césped por Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_zones">Céspedes multizona ilimitados y seguimiento de esparcidores personalizados</string>
+    <string name="paywall_benefit_pdf">Informes en PDF con marca para cuidado de césped y nutrientes</string>
+    <string name="paywall_benefit_sync">Copia de seguridad en la nube multidispositivo cifrada vía Google</string>
+    <string name="paywall_best_value">MEJOR VALOR</string>
+    <string name="paywall_select_plan">Elegir</string>
+    <string name="paywall_restore">Restaurar compras</string>
+    <string name="paywall_continue_free">Continuar gratis</string>
+</resources>

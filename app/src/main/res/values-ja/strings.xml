@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TurfLogic</string>
+    <string name="default_zone_name">フロント 芝生</string>
+
+    <string name="widget_name">芝生のウインドウ &amp; 刈高</string>
+    <string name="widget_description">リアルタイム土壌発芽前処理ウインドウ、刈高帯、年間残り窒素量。</string>
+    <string name="widget_window_dormant">休眠中 — 窒素施用を停止</string>
+    <string name="widget_window_pre_emergent">発芽前処理 50–55°F 最適期</string>
+    <string name="widget_window_optimal">芝生最適ウインドウ 55–70°F</string>
+    <string name="widget_window_heat_caution">熱ストレス注意報 70–84°F</string>
+    <string name="widget_window_lockout">除草剤ロックアウト 85°F+</string>
+    <string name="widget_mow_fmt">%1$sに刈込</string>
+    <string name="widget_n_left_fmt">残り %1$s</string>
+
+    <string name="shortcut_quick_npk_short">クイックNPK</string>
+    <string name="shortcut_quick_npk_long">クイックNPKスプレッダーダイヤル</string>
+
+    <string name="nav_dial">ダイヤル</string>
+    <string name="nav_almanac">アルマナック</string>
+    <string name="nav_field_key">フィールドキー</string>
+    <string name="nav_settings">設定</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="share_report_chooser">TurfLogicレポートを共有</string>
+
+    <string name="dial_canvas_a11y">窒素散布量ダイヤル: 1,000平方フィートあたり%1$sポンド、スプレッダー設定 %2$s</string>
+    <string name="dial_target_n_label">目標窒素量</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1,000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">年間 N: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">スプレッダーダイヤル</string>
+    <string name="cd_decrease_target_n">目標窒素量を減らす</string>
+    <string name="cd_increase_target_n">目標窒素量を増やす</string>
+
+    <string name="soil_gauge_a11y">土壌温度計: %1$d 華氏</string>
+
+    <string name="dial_cultivar_label">芝草品種 &amp; 面積</string>
+    <string name="label_lawn_area_sqft">芝生面積 (sq ft)</string>
+    <string name="label_lawn_area_sqm">芝生面積 (m²)</string>
+    <string name="label_spreader_model">スプレッダーホッパーモデル</string>
+    <string name="guardrail_exceeded">年間窒素上限を超過しました (%1$s vs 最大 %2$s lb/1k)。散布量を減らしてください。</string>
+    <string name="guardrail_warning">年間窒素上限に近づいています (今年残り %1$s lb/1k)。</string>
+    <string name="guardrail_ok">年間窒素予算内です (今年残り %1$s lb/1k)。</string>
+
+    <string name="metric_total_product">総製品量</string>
+    <string name="metric_bag_rate">バッグ散布量</string>
+    <string name="metric_bags_needed">必要バッグ数 (購入)</string>
+
+    <string name="dial_npk_presets_label">N-P-K肥料比率 &amp; バッグ重量</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">バッグ (lbs)</string>
+    <string name="label_bag_kg">バッグ (kg)</string>
+
+    <string name="btn_log_application">散布を記録</string>
+    <string name="dialog_log_app_title">芝生散布の記録</string>
+    <string name="label_product_name">製品名</string>
+    <string name="label_notes_optional">メモ (任意)</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_done">完了</string>
+    <string name="btn_delete">削除</string>
+    <string name="cd_close">閉じる</string>
+
+    <string name="almanac_soil_temp_title">5日間土壌温度 &amp; 発芽前処理ウインドウ</string>
+    <string name="almanac_calendar_title_fmt">12ヶ月カレンダー — %1$s</string>
+    <string name="almanac_mow_target_fmt">刈込 %1$s · 目標 N %2$s lb/1k</string>
+    <string name="almanac_history_title">散布履歴 &amp; レポート</string>
+    <string name="btn_export_csv">CSVエクスポート</string>
+    <string name="btn_export_pdf">ブランデッドPDF</string>
+    <string name="empty_history_title">散布記録がまだありません</string>
+    <string name="empty_history_desc">N-P-Kスプレッダー散布量を設定し、最初の散布を記録して年間の窒素予算を管理しましょう。</string>
+    <string name="btn_go_to_dial">スプレッダーダイヤルを開く</string>
+    <string name="cd_delete_application">散布エントリを削除</string>
+    <string name="dialog_delete_title">散布を削除しますか？</string>
+    <string name="dialog_delete_body_fmt">季節履歴から %1$s を削除しますか？</string>
+
+    <string name="key_tab_weeds">雑草安全性</string>
+    <string name="key_tab_botanical">芝生キー</string>
+    <string name="key_tab_ai_id">AI写真識別</string>
+    <string name="key_search_weeds_hint">雑草を検索 (メヒシバ, スズメノカタビラなど)</string>
+    <string name="key_safety_context_fmt">%1$s に対して %2$d°F で検証済み</string>
+    <string name="key_no_weeds_matched">フィルターに一致する雑草はありません。</string>
+    <string name="safety_turf_safe">芝生に安全</string>
+    <string name="safety_caution_spot">注意 / スポット散布</string>
+    <string name="safety_do_not_apply">散布禁止</string>
+    <string name="key_recommended_active_fmt">推奨有効成分: %1$s</string>
+    <string name="btn_log_weed_check">雑草チェックを保存</string>
+
+    <string name="botanical_ligule_title">叶舌 (リグラ) 構造</string>
+    <string name="botanical_vernation_title">芽中葉序 (葉の折り畳み)</string>
+    <string name="botanical_auricle_title">葉耳 (オーリクル)</string>
+    <string name="botanical_habit_title">生育習慣</string>
+    <string name="botanical_specs_fmt">刈込 %1$s in · 年間 N 上限 %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Gemini 2.5 Flash 雑草・芝生AI識別</string>
+    <string name="ai_scanner_desc">権限不要のAndroidフォトピッカーで鮮明な芝生の写真を選択し、メヒシバ、ダリスグラス、ハマスゲ、スズメノカタビラを望ましい芝生から識別します。</string>
+    <string name="btn_pick_photo_gemini">芝生の写真を選択 (Gemini AI)</string>
+    <string name="btn_run_sample_ai_check">オフラインプレビュースキャンを実行</string>
+    <string name="btn_unlock_ai_pro">AI雑草スキャナーをアンロック (Pro)</string>
+    <string name="ai_analyzing_label">葉の特徴と芝生の安全性を分析中...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro 有効</string>
+    <string name="settings_free_active">TurfLogic 無料版 (オフラインコア)</string>
+    <string name="btn_manage_pro">Proプランを表示</string>
+    <string name="btn_upgrade_pro">TurfLogic Proにアップグレード</string>
+    <string name="settings_pro_preview_title">Proプレビューのテスト / デバッグ</string>
+    <string name="settings_pro_preview_desc">オフライン検証用のローカルProプレビューを切り替え</string>
+    <string name="settings_zones_title">芝生ゾーン</string>
+    <string name="btn_add_zone">ゾーンを追加</string>
+    <string name="cd_delete_zone">ゾーンを削除</string>
+    <string name="settings_sync_title">クラウドバックアップ &amp; マルチゾーン同期</string>
+    <string name="btn_google_sign_in">Googleでログイン</string>
+    <string name="btn_sign_out">ログアウト</string>
+    <string name="btn_sync_now">今すぐ同期</string>
+    <string name="settings_display_title">単位 &amp; 表示</string>
+    <string name="settings_metric_units">メートル法単位 (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_privacy_title">オフラインファーストプライバシー保証</string>
+    <string name="settings_privacy_desc" formatted="false">広告なし、強制ログインなし、センシティブな権限なし。N-P-K計算、植物学的キー、除草剤チェックは100%オフラインで動作します。</string>
+    <string name="dialog_add_zone_title">芝生ゾーンを追加</string>
+    <string name="label_zone_name">ゾーン名 (例: 裏庭)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">AI雑草識別、マルチゾーン同期 &amp; HOA用PDFプラン</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flashによるマルチモーダル雑草・芝生識別</string>
+    <string name="paywall_benefit_zones">無制限のマルチゾーン芝生管理 &amp; カスタムスプレッダー追跡</string>
+    <string name="paywall_benefit_pdf">ブランデッド芝生管理・栄養計画PDFレポート</string>
+    <string name="paywall_benefit_sync">Googleログインによる暗号化されたマルチデバイスクラウドバックアップ</string>
+    <string name="paywall_best_value">一番お得</string>
+    <string name="paywall_select_plan">選択</string>
+    <string name="paywall_restore">購入を復元</string>
+    <string name="paywall_continue_free">無料で続ける</string>
+</resources>

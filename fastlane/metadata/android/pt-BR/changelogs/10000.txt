@@ -1,0 +1,1 @@
+Versão inicial do TurfLogic: seletor de distribuidor N-P-K offline, almanaque de pré-emergentes a 55°F, chave botânica de gramados, verificador de segurança de herbicidas, widget Glance e scanner AI Gemini 2.5 Flash.

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_zone_name">前草坪</string>
+
+    <string name="widget_name">草坪窗口与修剪高度</string>
+    <string name="widget_description">实时芽前土壤窗口、修剪高度区间及剩余年度氮肥总量。</string>
+    <string name="widget_window_dormant">休眠 — 暂缓施氮</string>
+    <string name="widget_window_pre_emergent">50–55°F 芽前最佳期</string>
+    <string name="widget_window_optimal">55–70°F 草坪生长黄金期</string>
+    <string name="widget_window_heat_caution">70–84°F 高温热害预警</string>
+    <string name="widget_window_lockout">85°F+ 禁止施用除草剂</string>
+    <string name="widget_mow_fmt">修剪 %1$s</string>
+    <string name="widget_n_left_fmt">剩余 %1$s</string>
+
+    <string name="shortcut_quick_npk_short">快捷 NPK</string>
+    <string name="shortcut_quick_npk_long">快捷 NPK 撒肥机刻度盘</string>
+
+    <string name="nav_dial">刻度盘</string>
+    <string name="nav_almanac">物候历</string>
+    <string name="nav_field_key">草坪图鉴</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="share_report_chooser">分享 TurfLogic 报告</string>
+
+    <string name="dial_canvas_a11y">氮肥施用率刻度盘已设置为每千平方英尺 %1$s 磅，撒肥机设置 %2$s</string>
+    <string name="dial_target_n_label">目标氮肥</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1,000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">年度氮肥: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">撒肥机刻度</string>
+    <string name="cd_decrease_target_n">降低目标氮肥</string>
+    <string name="cd_increase_target_n">提高目标氮肥</string>
+
+    <string name="soil_gauge_a11y">土壤温度计，当前 %1$d 华氏度</string>
+
+    <string name="dial_cultivar_label">草坪品种与草坪面积</string>
+    <string name="label_lawn_area_sqft">草坪面积 (sq ft)</string>
+    <string name="label_lawn_area_sqm">草坪面积 (m²)</string>
+    <string name="label_spreader_model">撒肥机料斗型号</string>
+    <string name="guardrail_exceeded">已超年度氮肥上限 (%1$s 对比最大 %2$s lb/1k)。请减少用量。</string>
+    <string name="guardrail_warning">接近年度氮肥上限 (今年剩余 %1$s lb/1k)。</string>
+    <string name="guardrail_ok">在年度氮肥预算范围内 (今年剩余 %1$s lb/1k)。</string>
+
+    <string name="metric_total_product">产品总量</string>
+    <string name="metric_bag_rate">每袋用量</string>
+    <string name="metric_bags_needed">所需袋数 (购买)</string>
+
+    <string name="dial_npk_presets_label">N-P-K 肥料比例与袋装重量</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">每袋 (lbs)</string>
+    <string name="label_bag_kg">每袋 (kg)</string>
+
+    <string name="btn_log_application">记录施肥</string>
+    <string name="dialog_log_app_title">记录草坪施肥</string>
+    <string name="label_product_name">产品名称</string>
+    <string name="label_notes_optional">备注 (可选)</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_done">完成</string>
+    <string name="btn_delete">删除</string>
+    <string name="cd_close">关闭</string>
+
+    <string name="almanac_soil_temp_title">5天土壤温度与芽前窗口</string>
+    <string name="almanac_calendar_title_fmt">12个月历 — %1$s</string>
+    <string name="almanac_mow_target_fmt">修剪 %1$s · 目标氮 %2$s lb/1k</string>
+    <string name="almanac_history_title">施肥记录与报告</string>
+    <string name="btn_export_csv">导出 CSV</string>
+    <string name="btn_export_pdf">品牌 PDF</string>
+    <string name="empty_history_title">尚无施肥记录</string>
+    <string name="empty_history_desc">调整您的 N-P-K 撒肥机比例并记录您的第一次施肥，以追踪年度氮肥预算。</string>
+    <string name="btn_go_to_dial">打开撒肥机刻度盘</string>
+    <string name="cd_delete_application">删除施肥条目</string>
+    <string name="dialog_delete_title">删除施肥记录？</string>
+    <string name="dialog_delete_body_fmt">从季节性记录中移除 %1$s？</string>
+
+    <string name="key_tab_weeds">杂草安全性</string>
+    <string name="key_tab_botanical">草坪图鉴</string>
+    <string name="key_tab_ai_id">AI 照片识别</string>
+    <string name="key_search_weeds_hint">搜索杂草 (马唐、香附子、早熟禾)</string>
+    <string name="key_safety_context_fmt">已根据 %2$d°F 的 %1$s 进行核对</string>
+    <string name="key_no_weeds_matched">没有符合当前筛选条件的杂草。</string>
+    <string name="safety_turf_safe">草坪安全</string>
+    <string name="safety_caution_spot">谨慎 / 局部点喷</string>
+    <string name="safety_do_not_apply">禁止施用</string>
+    <string name="key_recommended_active_fmt">推荐有效成分: %1$s</string>
+    <string name="btn_log_weed_check">保存杂草检查</string>
+
+    <string name="botanical_ligule_title">叶舌结构</string>
+    <string name="botanical_vernation_title">叶芽内卷方式 (叶片折叠)</string>
+    <string name="botanical_auricle_title">叶耳</string>
+    <string name="botanical_habit_title">生长习性</string>
+    <string name="botanical_specs_fmt">修剪 %1$s in · 年度氮上限 %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Gemini 2.5 Flash 杂草与草坪 AI 识别</string>
+    <string name="ai_scanner_desc">通过零权限 Android 照片选择器选择清晰的草坪照片，将马唐、牛筋草、香附子和早熟禾与优质草坪区分开来。</string>
+    <string name="btn_pick_photo_gemini">选择草坪照片 (Gemini AI)</string>
+    <string name="btn_run_sample_ai_check">运行离线预览扫描</string>
+    <string name="btn_unlock_ai_pro">解锁 AI 杂草扫描仪 (Pro)</string>
+    <string name="ai_analyzing_label">正在分析叶片特征与草坪安全性...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro 已激活</string>
+    <string name="settings_free_active">TurfLogic 免费版 (离线核心功能)</string>
+    <string name="btn_manage_pro">查看 Pro 方案</string>
+    <string name="btn_upgrade_pro">升级至 TurfLogic Pro</string>
+    <string name="settings_pro_preview_title">测试 / 调试 Pro 预览</string>
+    <string name="settings_pro_preview_desc">切换本地 Pro 预览以进行离线验证</string>
+    <string name="settings_zones_title">草坪区域</string>
+    <string name="btn_add_zone">添加区域</string>
+    <string name="cd_delete_zone">删除区域</string>
+    <string name="settings_sync_title">可选云端备份与多区同步</string>
+    <string name="btn_google_sign_in">使用 Google 登录</string>
+    <string name="btn_sign_out">退出登录</string>
+    <string name="btn_sync_now">立即同步</string>
+    <string name="settings_display_title">单位与显示</string>
+    <string name="settings_metric_units">公制单位 (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_privacy_title">离线优先隐私保障</string>
+    <string name="settings_privacy_desc" formatted="false">零广告、零强制登录、零敏感权限。核心 N-P-K 算式、植物图鉴及除草剂检查 100% 离线运行。</string>
+    <string name="dialog_add_zone_title">添加草坪区域</string>
+    <string name="label_zone_name">区域名称 (例如: 后院)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">AI 杂草识别、多区同步与品牌 HOA PDF 方案</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash 多模态杂草与草坪草照片识别</string>
+    <string name="paywall_benefit_zones">无限多区草坪管理与自定义撒肥机追踪</string>
+    <string name="paywall_benefit_pdf">品牌草坪护理与营养方案 PDF 报告</string>
+    <string name="paywall_benefit_sync">通过 Google 登录进行加密的多设备云端备份</string>
+    <string name="paywall_best_value">超高性价比</string>
+    <string name="paywall_select_plan">选择方案</string>
+    <string name="paywall_restore">恢复购买</string>
+    <string name="paywall_continue_free">继续使用免费版</string>
+</resources>

@@ -1,0 +1,10 @@
+TurfLogic é sua estação de trabalho agronômica profissional offline-first projetada para calcular taxas exatas de fertilizantes N-P-K, acompanhar orçamentos anuais de nitrogênio, cronometrar janelas de pré-emergentes no solo a 55°F / 70°F e verificar a segurança de herbicidas seletivos.
+
+PRINCIPAIS RECURSOS:
+- Seletor N-P-K Interativo: Dial rotativo calculando peso exato de sacos, taxas de produtos, contagem de sacos e configurações de distribuidores (Scotts, Echo, Lesco, EarthWay) com limites anuais de N.
+- Almanaque de Temperatura do Solo & Calendário: Alturas de corte adaptadas, alertas de capim-colchão na primavera (55°F), Poa annua no outono (70°F) e bloqueios de herbicidas (85°F+).
+- Chave Botânica & Matriz de Segurança: Filtre gramas, zoysia, bluegrass e fescue por lígula, vernação, aurícula e hábito de crescimento com verificações de segurança.
+- Superpoderes Android: Widget Glance de janela sazonal na tela inicial e atalhos Quick NPK.
+- TurfLogic Pro: Identificação multimodal de ervas daninhas via Gemini 2.5 Flash com seletor Android sem permissões, rastreamento multizona ilimitado, relatórios PDF e backup Google.
+
+Sem anúncios, sem login forçado, sem permissões sensíveis. Cálculos N-P-K rodam 100% offline.

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_zone_name">सामने का लॉन</string>
+
+    <string name="widget_name">टर्फ विंडो और कटाई की ऊँचाई</string>
+    <string name="widget_description">लाइव प्री-इमर्जेंट सॉइल विंडो, कटाई ऊँचाई बैंड, और शेष वार्षिक N।</string>
+    <string name="widget_window_dormant">सुप्त — नाइट्रोजन रोकें</string>
+    <string name="widget_window_pre_emergent">50–55°F प्री-इमर्जेंट प्राइम</string>
+    <string name="widget_window_optimal">55–70°F अनुकूल टर्फ विंडो</string>
+    <string name="widget_window_heat_caution">70–84°F हीट स्ट्रेस वॉच</string>
+    <string name="widget_window_lockout">85°F+ हर्बीसाइड लॉकडाउन</string>
+    <string name="widget_mow_fmt">कटाई %1$s</string>
+    <string name="widget_n_left_fmt">%1$s शेष</string>
+
+    <string name="shortcut_quick_npk_short">त्वरित NPK</string>
+    <string name="shortcut_quick_npk_long">त्वरित NPK स्प्रेडर डायल</string>
+
+    <string name="nav_dial">डायल</string>
+    <string name="nav_almanac">पंचांग</string>
+    <string name="nav_field_key">फील्ड कुंजी</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <string name="share_report_chooser">TurfLogic रिपोर्ट साझा करें</string>
+
+    <string name="dial_canvas_a11y">नाइट्रोजन दर डायल 1,000 वर्ग फीट पर %1$s पाउंड, स्प्रेडर सेटिंग %2$s पर सेट है</string>
+    <string name="dial_target_n_label">लक्षित नाइट्रोजन</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1,000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">वार्षिक N: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">स्प्रेडर डायल</string>
+    <string name="cd_decrease_target_n">लक्षित नाइट्रोजन घटाएं</string>
+    <string name="cd_increase_target_n">लक्षित नाइट्रोजन बढ़ाएं</string>
+
+    <string name="soil_gauge_a11y">%1$d डिग्री फारेनहाइट पर मिट्टी का तापमान गेज</string>
+
+    <string name="dial_cultivar_label">टर्फग्रास किस्म और लॉन का आकार</string>
+    <string name="label_lawn_area_sqft">लॉन क्षेत्र (sq ft)</string>
+    <string name="label_lawn_area_sqm">लॉन क्षेत्र (m²)</string>
+    <string name="label_spreader_model">स्प्रेडर हॉपर मॉडल</string>
+    <string name="guardrail_exceeded">वार्षिक N सीमा पार हो गई (%1$s बनाम अधिकतम %2$s lb/1k)। दर कम करें।</string>
+    <string name="guardrail_warning">वार्षिक N सीमा के करीब (%1$s lb/1k इस वर्ष शेष)।</string>
+    <string name="guardrail_ok">वार्षिक N बजट के भीतर (%1$s lb/1k इस वर्ष शेष)।</string>
+
+    <string name="metric_total_product">कुल उत्पाद</string>
+    <string name="metric_bag_rate">बैग दर</string>
+    <string name="metric_bags_needed">बैग (खरीदें)</string>
+
+    <string name="dial_npk_presets_label">N-P-K उर्वरक अनुपात और बैग वजन</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">बैग (lbs)</string>
+    <string name="label_bag_kg">बैग (kg)</string>
+
+    <string name="btn_log_application">अनुप्रयोग लॉग करें</string>
+    <string name="dialog_log_app_title">लॉन अनुप्रयोग लॉग करें</string>
+    <string name="label_product_name">उत्पाद का नाम</string>
+    <string name="label_notes_optional">नोट्स (वैकल्पिक)</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_done">हो गया</string>
+    <string name="btn_delete">हटाएं</string>
+    <string name="cd_close">बंद करें</string>
+
+    <string name="almanac_soil_temp_title">5-दिन मिट्टी का तापमान और प्री-इमर्जेंट विंडो</string>
+    <string name="almanac_calendar_title_fmt">12-महीने का कैलेंडर — %1$s</string>
+    <string name="almanac_mow_target_fmt">कटाई %1$s · लक्ष्य N %2$s lb/1k</string>
+    <string name="almanac_history_title">अनुप्रयोग लॉग और रिपोर्ट</string>
+    <string name="btn_export_csv">CSV निर्यात करें</string>
+    <string name="btn_export_pdf">ब्रांडेड PDF</string>
+    <string name="empty_history_title">अभी तक कोई अनुप्रयोग लॉग नहीं किया गया</string>
+    <string name="empty_history_desc">वार्षिक नाइट्रोजन बजट ट्रैक करने के लिए अपना N-P-K स्प्रेडर रेट डायल करें और अपना पहला अनुप्रयोग लॉग करें।</string>
+    <string name="btn_go_to_dial">स्प्रेडर डायल खोलें</string>
+    <string name="cd_delete_application">अनुप्रयोग प्रविष्टि हटाएं</string>
+    <string name="dialog_delete_title">अनुप्रयोग हटाएं?</string>
+    <string name="dialog_delete_body_fmt">क्या आप अपने मौसमी लॉग से %1$s हटाना चाहते हैं?</string>
+
+    <string name="key_tab_weeds">खरपतवार सुरक्षा</string>
+    <string name="key_tab_botanical">टर्फ कुंजी</string>
+    <string name="key_tab_ai_id">AI फोटो आईडी</string>
+    <string name="key_search_weeds_hint">खरपतवार खोजें (क्रैबग्रास, नट्सज्ड, पोआ)</string>
+    <string name="key_safety_context_fmt">%2$d°F पर %1$s के विरुद्ध जाँच की गई</string>
+    <string name="key_no_weeds_matched">कोई खरपतवार आपके वर्तमान फ़िल्टर से मेल नहीं खाता।</string>
+    <string name="safety_turf_safe">टर्फ-सुरक्षित</string>
+    <string name="safety_caution_spot">सावधानी / स्पॉट</string>
+    <string name="safety_do_not_apply">लागू न करें</string>
+    <string name="key_recommended_active_fmt">सक्रिय विकल्प: %1$s</string>
+    <string name="btn_log_weed_check">खरपतवार जाँच सहेजें</string>
+
+    <string name="botanical_ligule_title">लिगुल संरचना</string>
+    <string name="botanical_vernation_title">वर्नेशन (ब्लेड फोल्ड)</string>
+    <string name="botanical_auricle_title">ऑरिकल्स</string>
+    <string name="botanical_habit_title">विकास की आदत</string>
+    <string name="botanical_specs_fmt">कटाई %1$s in · वार्षिक N अधिकतम %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Gemini 2.5 Flash खरपतवार और टर्फ AI पहचान</string>
+    <string name="ai_scanner_desc">क्रैबग्रास, डलिसग्रास, नट्सज्ड और पोआ एनुआ को वांछित टर्फ से अलग करने के लिए शून्य-अनुमति एंड्रॉइड फोटो पिकर के माध्यम से एक स्पष्ट लॉन फोटो चुनें।</string>
+    <string name="btn_pick_photo_gemini">लॉन फोटो चुनें (Gemini AI)</string>
+    <string name="btn_run_sample_ai_check">ऑफ़लाइन पूर्वावलोकन स्कैन चलाएं</string>
+    <string name="btn_unlock_ai_pro">AI खरपतवार स्कैनर अनलॉक करें (Pro)</string>
+    <string name="ai_analyzing_label">पत्ती की विशेषताओं और टर्फ सुरक्षा का विश्लेषण किया जा रहा है...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro सक्रिय है</string>
+    <string name="settings_free_active">TurfLogic फ्री (ऑफ़लाइन कोर)</string>
+    <string name="btn_manage_pro">प्रो प्लान देखें</string>
+    <string name="btn_upgrade_pro">TurfLogic Pro में अपग्रेड करें</string>
+    <string name="settings_pro_preview_title">टेस्ट / डिबग प्रो पूर्वावलोकन</string>
+    <string name="settings_pro_preview_desc">ऑफ़लाइन सत्यापन के लिए स्थानीय प्रो पूर्वावलोकन टॉगल करें</string>
+    <string name="settings_zones_title">लॉन ज़ोन</string>
+    <string name="btn_add_zone">ज़ोन जोड़ें</string>
+    <string name="cd_delete_zone">ज़ोन हटाएं</string>
+    <string name="settings_sync_title">वैकल्पिक क्लाउड बैकअप और मल्टी-ज़ोन सिंक</string>
+    <string name="btn_google_sign_in">गूगल साइन-इन</string>
+    <string name="btn_sign_out">साइन आउट</string>
+    <string name="btn_sync_now">अभी सिंक करें</string>
+    <string name="settings_display_title">इकाइयां और प्रदर्शन</string>
+    <string name="settings_metric_units">मीट्रिक इकाइयां (m², kg, °C)</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_privacy_title">ऑफ़लाइन-प्रथम गोपनीयता गारंटी</string>
+    <string name="settings_privacy_desc" formatted="false">शून्य विज्ञापन, शून्य बाध्यकारी लॉगिन, शून्य संवेदनशील अनुमतियां। कोर N-P-K गणित, बॉटनिकल कुंजियाँ, और हर्बीसाइड जांच 100% ऑफ़लाइन चलती हैं।</string>
+    <string name="dialog_add_zone_title">लॉन ज़ोन जोड़ें</string>
+    <string name="label_zone_name">ज़ोन का नाम (जैसे: पिछवाड़ा)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">AI खरपतवार आईडी, मल्टी-ज़ोन सिंक और ब्रांडेड HOA PDF योजनाएं</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash मल्टीमॉडल खरपतवार और टर्फग्रास फोटो आईडी</string>
+    <string name="paywall_benefit_zones">असीमित मल्टी-ज़ोन लॉन और कस्टम स्प्रेडर ट्रैकिंग</string>
+    <string name="paywall_benefit_pdf">ब्रांडेड लॉन केयर और न्यूट्रिएंट प्लान PDF रिपोर्ट</string>
+    <string name="paywall_benefit_sync">गूगल साइन-इन के माध्यम से एन्क्रिप्टेड मल्टी-डिवाइस क्लाउड बैकअप</string>
+    <string name="paywall_best_value">सर्वोत्तम मूल्य</string>
+    <string name="paywall_select_plan">चुनें</string>
+    <string name="paywall_restore">खरीद पुनर्स्थापित करें</string>
+    <string name="paywall_continue_free">फ्री जारी रखें</string>
+</resources>

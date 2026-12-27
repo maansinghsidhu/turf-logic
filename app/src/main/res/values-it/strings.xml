@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TurfLogic</string>
+    <string name="default_zone_name">Prato anteriore</string>
+
+    <string name="widget_name">Finestra prato &amp; Altezza taglio</string>
+    <string name="widget_description">Finestra preemergente del suolo in tempo reale, fascia di altezza di taglio e N annuale rimanente.</string>
+    <string name="widget_window_dormant">Dormiente — sospendi azoto</string>
+    <string name="widget_window_pre_emergent">Preemergente 50–55°F Ideale</string>
+    <string name="widget_window_optimal">Finestra prato ottimale 55–70°F</string>
+    <string name="widget_window_heat_caution">Avviso stress termico 70–84°F</string>
+    <string name="widget_window_lockout">Blocco diserbanti 85°F+</string>
+    <string name="widget_mow_fmt">Taglia a %1$s</string>
+    <string name="widget_n_left_fmt">Rimasti %1$s</string>
+
+    <string name="shortcut_quick_npk_short">NPK Rapido</string>
+    <string name="shortcut_quick_npk_long">Selettore spandiconcime NPK rapido</string>
+
+    <string name="nav_dial">Selettore</string>
+    <string name="nav_almanac">Almanacco</string>
+    <string name="nav_field_key">Chiave da campo</string>
+    <string name="nav_settings">Impostazioni</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="share_report_chooser">Condividi report TurfLogic</string>
+
+    <string name="dial_canvas_a11y">Selettore tasso di azoto impostato su %1$s libbre per mille piedi quadrati, impostazione spandiconcime %2$s</string>
+    <string name="dial_target_n_label">AZOTO OBIETTIVO</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1.000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">N Annuale: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">IMPOSTAZIONE SPANDICONCIME</string>
+    <string name="cd_decrease_target_n">Diminuisci azoto obiettivo</string>
+    <string name="cd_increase_target_n">Aumenta azoto obiettivo</string>
+
+    <string name="soil_gauge_a11y">Misuratore temperatura del suolo a %1$d gradi Fahrenheit</string>
+
+    <string name="dial_cultivar_label">Cultivar di prato &amp; Dimensioni</string>
+    <string name="label_lawn_area_sqft">Area prato (sq ft)</string>
+    <string name="label_lawn_area_sqm">Area prato (m²)</string>
+    <string name="label_spreader_model">Modello tramoggia spandiconcime</string>
+    <string name="guardrail_exceeded">Limite N annuale superato (%1$s vs max %2$s lb/1k). Riduci il tasso.</string>
+    <string name="guardrail_warning">Avvicinamento al limite N annuale (%1$s lb/1k rimanenti quest\'anno).</string>
+    <string name="guardrail_ok">Entro il budget N annuale (%1$s lb/1k rimanenti quest\'anno).</string>
+
+    <string name="metric_total_product">Prodotto totale</string>
+    <string name="metric_bag_rate">Tasso per sacco</string>
+    <string name="metric_bags_needed">Sacchi (Da comprare)</string>
+
+    <string name="dial_npk_presets_label">Rapporto fertilizzante N-P-K &amp; Peso sacco</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">Sacco (lbs)</string>
+    <string name="label_bag_kg">Sacco (kg)</string>
+
+    <string name="btn_log_application">Registra applicazione</string>
+    <string name="dialog_log_app_title">Registra applicazione sul prato</string>
+    <string name="label_product_name">Nome prodotto</string>
+    <string name="label_notes_optional">Note (opzionale)</string>
+    <string name="btn_save">Salva</string>
+    <string name="btn_cancel">Annulla</string>
+    <string name="btn_done">Fatto</string>
+    <string name="btn_delete">Elimina</string>
+    <string name="cd_close">Chiudi</string>
+
+    <string name="almanac_soil_temp_title">Temp. suolo a 5 giorni &amp; Finestra preemergente</string>
+    <string name="almanac_calendar_title_fmt">Calendario a 12 mesi — %1$s</string>
+    <string name="almanac_mow_target_fmt">Taglia a %1$s · N obiettivo %2$s lb/1k</string>
+    <string name="almanac_history_title">Registro applicazioni &amp; Report</string>
+    <string name="btn_export_csv">Esporta CSV</string>
+    <string name="btn_export_pdf">PDF personalizzato</string>
+    <string name="empty_history_title">Nessuna applicazione registrata</string>
+    <string name="empty_history_desc">Configura il tasso dello spandiconcime N-P-K e registra la tua prima applicazione per tracciare i budget di azoto annuali.</string>
+    <string name="btn_go_to_dial">Apri selettore spandiconcime</string>
+    <string name="cd_delete_application">Elimina voce applicazione</string>
+    <string name="dialog_delete_title">Eliminare l\'applicazione?</string>
+    <string name="dialog_delete_body_fmt">Rimuovere %1$s dal registro stagionale?</string>
+
+    <string name="key_tab_weeds">Sicurezza diserbanti</string>
+    <string name="key_tab_botanical">Chiave prato</string>
+    <string name="key_tab_ai_id">ID Foto IA</string>
+    <string name="key_search_weeds_hint">Cerca infestanti (digitaria, zigolo, poa)</string>
+    <string name="key_safety_context_fmt">Verificato rispetto a %1$s a %2$d°F</string>
+    <string name="key_no_weeds_matched">Nessuna infestante corrisponde al filtro.</string>
+    <string name="safety_turf_safe">SICURO PER IL PRATO</string>
+    <string name="safety_caution_spot">ATTENZIONE / LOCALIZZATO</string>
+    <string name="safety_do_not_apply">NON APPLICARE</string>
+    <string name="key_recommended_active_fmt">Opzione attiva: %1$s</string>
+    <string name="btn_log_weed_check">Salva controllo infestanti</string>
+
+    <string name="botanical_ligule_title">Struttura della ligula</string>
+    <string name="botanical_vernation_title">Vernazione (Piegatura foglia)</string>
+    <string name="botanical_auricle_title">Auricole</string>
+    <string name="botanical_habit_title">Portamento</string>
+    <string name="botanical_specs_fmt">Taglia a %1$s in · Max N annuale %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">ID infestanti e prato Gemini 2.5 Flash</string>
+    <string name="ai_scanner_desc">Seleziona una foto chiara del prato tramite il selettore Android senza permessi per separare digitaria, paspalum, zigolo e Poa annua dal prato desiderato.</string>
+    <string name="btn_pick_photo_gemini">Scegli foto prato (IA Gemini)</string>
+    <string name="btn_run_sample_ai_check">Esegui scansione offline</string>
+    <string name="btn_unlock_ai_pro">Sblocca scanner infestanti AI (Pro)</string>
+    <string name="ai_analyzing_label">Analisi tratti fogliari e sicurezza prato...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro attivo</string>
+    <string name="settings_free_active">TurfLogic Free (Nucleo offline)</string>
+    <string name="btn_manage_pro">Visualizza piano Pro</string>
+    <string name="btn_upgrade_pro">Passa a TurfLogic Pro</string>
+    <string name="settings_pro_preview_title">Test / Debug anteprima Pro</string>
+    <string name="settings_pro_preview_desc">Attiva/disattiva anteprima Pro locale per verifica offline</string>
+    <string name="settings_zones_title">Zone del prato</string>
+    <string name="btn_add_zone">Aggiungi zona</string>
+    <string name="cd_delete_zone">Elimina zona</string>
+    <string name="settings_sync_title">Backup cloud &amp; Sincronizzazione multizona</string>
+    <string name="btn_google_sign_in">Accedi con Google</string>
+    <string name="btn_sign_out">Esci</string>
+    <string name="btn_sync_now">Sincronizza ora</string>
+    <string name="settings_display_title">Unità &amp; Visualizzazione</string>
+    <string name="settings_metric_units">Unità metriche (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Colore dinamico Material You</string>
+    <string name="settings_privacy_title">Garanzia di privacy offline-first</string>
+    <string name="settings_privacy_desc" formatted="false">Zero annunci, zero login forzato, zero permessi sensibili. Calcoli N-P-K, chiavi botaniche e controlli diserbanti girano al 100% offline.</string>
+    <string name="dialog_add_zone_title">Aggiungi zona prato</string>
+    <string name="label_zone_name">Nome zona (es. Giardino sul retro)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">ID infestanti con IA, sync multizona &amp; PDF per HOA</string>
+    <string name="paywall_benefit_ai">Identificazione multimodale infestanti e prato via Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_zones">Prati multizona illimitati e spandiconcime personalizzati</string>
+    <string name="paywall_benefit_pdf">Report PDF personalizzati per cura del prato e nutrienti</string>
+    <string name="paywall_benefit_sync">Backup cloud crittografato multi-dispositivo tramite Google</string>
+    <string name="paywall_best_value">MIGLIOR VALORE</string>
+    <string name="paywall_select_plan">Scegli</string>
+    <string name="paywall_restore">Ripristina acquisti</string>
+    <string name="paywall_continue_free">Continua gratis</string>
+</resources>

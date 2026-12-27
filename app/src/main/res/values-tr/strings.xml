@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_zone_name">Ön Çim</string>
+
+    <string name="widget_name">Çim Penceresi &amp; Biçme Yüksekliği</string>
+    <string name="widget_description">Canlı çim öncesi toprak penceresi, biçme yüksekliği aralığı ve kalan yıllık N.</string>
+    <string name="widget_window_dormant">Durgun — azotu bekletin</string>
+    <string name="widget_window_pre_emergent">50–55°F Çim Öncesi En İyi Dönem</string>
+    <string name="widget_window_optimal">55–70°F Optimal Çim Penceresi</string>
+    <string name="widget_window_heat_caution">70–84°F Isı Stresi Uyarısı</string>
+    <string name="widget_window_lockout">85°F+ Herbisit Kilidi</string>
+    <string name="widget_mow_fmt">Biç %1$s</string>
+    <string name="widget_n_left_fmt">%1$s kaldı</string>
+
+    <string name="shortcut_quick_npk_short">Hızlı NPK</string>
+    <string name="shortcut_quick_npk_long">Hızlı NPK Serpici Kadranı</string>
+
+    <string name="nav_dial">Kadran</string>
+    <string name="nav_almanac">Almanak</string>
+    <string name="nav_field_key">Saha Anahtarı</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <string name="share_report_chooser">TurfLogic Raporunu Paylaş</string>
+
+    <string name="dial_canvas_a11y">Bin kare ayak başına %1$s pound olarak ayarlanan azot oranı kadranı, serpici ayarı %2$s</string>
+    <string name="dial_target_n_label">HEDEF AZOT</string>
+    <string name="unit_n_per_1000_sqft">lb N / 1.000 sq ft</string>
+    <string name="unit_n_per_100_sqm">kg N / 100 m²</string>
+    <string name="dial_annual_budget_fmt">Yıllık N: %1$s / %2$s lb</string>
+    <string name="dial_spreader_setting_label">SERPİCİ KADRANI</string>
+    <string name="cd_decrease_target_n">Hedef azotu azalt</string>
+    <string name="cd_increase_target_n">Hedef azotu artır</string>
+
+    <string name="soil_gauge_a11y">%1$d Fahrenheit derecede toprak sıcaklığı göstergesi</string>
+
+    <string name="dial_cultivar_label">Çim Kültüvarı &amp; Çim Alanı</string>
+    <string name="label_lawn_area_sqft">Çim Alanı (sq ft)</string>
+    <string name="label_lawn_area_sqm">Çim Alanı (m²)</string>
+    <string name="label_spreader_model">Serpici Hazne Modeli</string>
+    <string name="guardrail_exceeded">Yıllık N sınırını aştı (%1$s vs maks %2$s lb/1k). Oranı azaltın.</string>
+    <string name="guardrail_warning">Yıllık N sınırına yaklaşılıyor (bu yıl kalan %1$s lb/1k).</string>
+    <string name="guardrail_ok">Yıllık N bütçesi dahilinde (bu yıl kalan %1$s lb/1k).</string>
+
+    <string name="metric_total_product">Toplam Ürün</string>
+    <string name="metric_bag_rate">Torba Oranı</string>
+    <string name="metric_bags_needed">Torba (Satın Al)</string>
+
+    <string name="dial_npk_presets_label">N-P-K Gübre Oranı &amp; Torba Ağırlığı</string>
+    <string name="label_n_pct" formatted="false">N %</string>
+    <string name="label_p_pct" formatted="false">P %</string>
+    <string name="label_k_pct" formatted="false">K %</string>
+    <string name="label_bag_lbs">Torba (lbs)</string>
+    <string name="label_bag_kg">Torba (kg)</string>
+
+    <string name="btn_log_application">Uygulamayı Kaydet</string>
+    <string name="dialog_log_app_title">Çim Uygulamasını Kaydet</string>
+    <string name="label_product_name">Ürün Adı</string>
+    <string name="label_notes_optional">Notlar (isteğe bağlı)</string>
+    <string name="btn_save">Kaydet</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="btn_done">Bitti</string>
+    <string name="btn_delete">Sil</string>
+    <string name="cd_close">Kapat</string>
+
+    <string name="almanac_soil_temp_title">5 Günlük Toprak Sıcaklığı &amp; Çim Öncesi Pencere</string>
+    <string name="almanac_calendar_title_fmt">12 Aylık Takvim — %1$s</string>
+    <string name="almanac_mow_target_fmt">Biç %1$s · Hedef N %2$s lb/1k</string>
+    <string name="almanac_history_title">Uygulama Günlüğü &amp; Raporlar</string>
+    <string name="btn_export_csv">CSV Dışa Aktar</string>
+    <string name="btn_export_pdf">Markalı PDF</string>
+    <string name="empty_history_title">Henüz Uygulama Kaydedilmedi</string>
+    <string name="empty_history_desc">Yıllık azot bütçenizi takip etmek için N-P-K serpici oranınızı ayarlayın ve ilk uygulamanızı kaydedin.</string>
+    <string name="btn_go_to_dial">Serpici Kadranını Aç</string>
+    <string name="cd_delete_application">Uygulama girdisini sil</string>
+    <string name="dialog_delete_title">Uygulama Silinsin mi?</string>
+    <string name="dialog_delete_body_fmt">%1$s öğesi mevsimlik günlüğünüzden kaldırılsın mı?</string>
+
+    <string name="key_tab_weeds">Yabani Ot Güvenliği</string>
+    <string name="key_tab_botanical">Çim Anahtarı</string>
+    <string name="key_tab_ai_id">AI Fotoğraf Kimliği</string>
+    <string name="key_search_weeds_hint">Yabani ot ara (ayrık otu, topalak, poa)</string>
+    <string name="key_safety_context_fmt">%2$d°F sıcaklıkta %1$s için kontrol edildi</string>
+    <string name="key_no_weeds_matched">Mevcut filtrenizle eşleşen yabani ot yok.</string>
+    <string name="safety_turf_safe">ÇİM İÇİN GÜVENLİ</string>
+    <string name="safety_caution_spot">DİKKAT / NOKTASAL</string>
+    <string name="safety_do_not_apply">UYGULAMAYIN</string>
+    <string name="key_recommended_active_fmt">Önerilen Etken Madde: %1$s</string>
+    <string name="btn_log_weed_check">Yabani Ot Kontrolünü Kaydet</string>
+
+    <string name="botanical_ligule_title">Ligula Yapısı</string>
+    <string name="botanical_vernation_title">Vernasyon (Yaprak Katlanması)</string>
+    <string name="botanical_auricle_title">Kulakçıklar</string>
+    <string name="botanical_habit_title">Büyüme Alışkanlığı</string>
+    <string name="botanical_specs_fmt">Biç %1$s in · Yıllık N Maks %2$s lb/1k</string>
+
+    <string name="ai_scanner_title">Gemini 2.5 Flash Yabani Ot &amp; Çim AI Tanımlama</string>
+    <string name="ai_scanner_desc">Ayrık otunu, topalağı ve yıllık salkım otunu istenen çimden ayırmak için izin istemeyen Android Fotoğraf Seçici ile net bir çim fotoğrafları seçin.</string>
+    <string name="btn_pick_photo_gemini">Çim Fotoğrafı Seç (Gemini AI)</string>
+    <string name="btn_run_sample_ai_check">Çevrimdışı Önizleme Taramasını Çalıştır</string>
+    <string name="btn_unlock_ai_pro">AI Yabani Ot Tarayıcısının Kilidini Aç (Pro)</string>
+    <string name="ai_analyzing_label">Yaprak özellikleri ve çim güvenliği analiz ediliyor...</string>
+
+    <string name="settings_pro_active">TurfLogic Pro Aktif</string>
+    <string name="settings_free_active">TurfLogic Ücretsiz (Çevrimdışı Çekirdek)</string>
+    <string name="btn_manage_pro">Pro Planını Görüntüle</string>
+    <string name="btn_upgrade_pro">TurfLogic Pro\'ya Yükselt</string>
+    <string name="settings_pro_preview_title">Test / Hata Ayıklama Pro Önizlemesi</string>
+    <string name="settings_pro_preview_desc">Çevrimdışı doğrulama için yerel Pro önizlemesini aç/kapat</string>
+    <string name="settings_zones_title">Çim Bölgeleri</string>
+    <string name="btn_add_zone">Bölge Ekle</string>
+    <string name="cd_delete_zone">Bölgeyi sil</string>
+    <string name="settings_sync_title">İsteğe Bağlı Bulut Yedekleme &amp; Çoklu Bölge Senkronizasyonu</string>
+    <string name="btn_google_sign_in">Google ile Oturum Aç</string>
+    <string name="btn_sign_out">Oturumu Kapat</string>
+    <string name="btn_sync_now">Şimdi Senkronize Et</string>
+    <string name="settings_display_title">Birimler &amp; Görüntü</string>
+    <string name="settings_metric_units">Metrik Birimler (m², kg, °C)</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_privacy_title">Çevrimdışı Öncelikli Gizlilik Garantisi</string>
+    <string name="settings_privacy_desc" formatted="false">Reklam yok, zorunlu oturum açma yok, hassas izin yok. Temel N-P-K matematiği, botanik anahtarlar ve herbisit kontrolleri %100 çevrimdışı çalışır.</string>
+    <string name="dialog_add_zone_title">Çim Bölgesi Ekle</string>
+    <string name="label_zone_name">Bölge Adı (örn. Arka Bahçe)</string>
+
+    <string name="paywall_title">TurfLogic Pro</string>
+    <string name="paywall_subtitle">AI Yabani Ot ID, Çoklu Bölge Senkronizasyonu &amp; Markalı HOA PDF Planları</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash çok modlu yabani ot &amp; çim fotoğrafı kimliği</string>
+    <string name="paywall_benefit_zones">Sınırsız çok bölgeli çim &amp; özel serpici takibi</string>
+    <string name="paywall_benefit_pdf">Markalı Çim Bakımı &amp; Besin Planı PDF raporları</string>
+    <string name="paywall_benefit_sync">Google ile Oturum Açma üzerinden şifrelenmiş çoklu cihaz bulut yedeklemesi</string>
+    <string name="paywall_best_value">EN İYİ DEĞER</string>
+    <string name="paywall_select_plan">Seç</string>
+    <string name="paywall_restore">Satın Alımları Geri Yükle</string>
+    <string name="paywall_continue_free">Ücretsiz Devam Et</string>
+</resources>
