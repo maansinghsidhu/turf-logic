@@ -28,24 +28,21 @@ class WeedAiIdentifier(private val context: Context) {
         activeCultivar: TurfCultivar,
         soilTempF: Double,
     ): WeedAiAnalysis {
-        if (imageUri == null) {
-            return offlinePreviewAnalysis(activeCultivar, soilTempF, hasPhoto = false)
-        }
-        return withContext(Dispatchers.IO) {
-            val bitmap = decodeScaledBitmap(imageUri)
-            val firebaseInitialized = runCatching {
-                FirebaseApp.getApps(context).isNotEmpty()
-            }.getOrDefault(false)
-
-            if (firebaseInitialized && bitmap != null) {
-                val liveResult = runCatching {
-                    callGeminiFlash(bitmap, activeCultivar, soilTempF)
-                }.getOrNull()
-                if (liveResult != null) {
-                    return@withContext liveResult
+        return if (imageUri == null) {
+            offlinePreviewAnalysis(activeCultivar, soilTempF, hasPhoto = false)
+        } else {
+            withContext(Dispatchers.IO) {
+                val bitmap = decodeScaledBitmap(imageUri)
+                val firebaseInitialized = runCatching {
+                    FirebaseApp.getApps(context).isNotEmpty()
+                }.getOrDefault(false)
+                val liveResult = if (firebaseInitialized && bitmap != null) {
+                    runCatching { callGeminiFlash(bitmap, activeCultivar, soilTempF) }.getOrNull()
+                } else {
+                    null
                 }
+                liveResult ?: offlinePreviewAnalysis(activeCultivar, soilTempF, hasPhoto = true)
             }
-            offlinePreviewAnalysis(activeCultivar, soilTempF, hasPhoto = true)
         }
     }
 
