@@ -1,6 +1,9 @@
 package com.northfield.turflogic.ui
 
 import android.content.Intent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -164,6 +167,8 @@ private fun TurfNavHost(
     NavHost(
         navController = navController,
         startDestination = initialRoute,
+        enterTransition = { fadeIn(animationSpec = tween(120)) },
+        exitTransition = { fadeOut(animationSpec = tween(120)) },
         modifier = Modifier.padding(innerPadding),
     ) {
         composable(TurfDestination.DIAL.route) {
