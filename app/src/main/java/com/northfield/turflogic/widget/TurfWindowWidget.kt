@@ -35,6 +35,7 @@ import com.northfield.turflogic.domain.TurfAgronomyEngine
 import com.northfield.turflogic.domain.TurfCultivar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.util.Locale
 import kotlin.math.max
 
 private data class WidgetSnapshot(
@@ -86,7 +87,7 @@ class TurfWindowWidget : GlanceAppWidget() {
             mowRange = "${cultivar.mowMinInches}–${cultivar.mowMaxInches} in",
             soilTempText = soilStr,
             windowBadge = windowLabel,
-            remainingNText = String.format("%.2f lb N", remainingN),
+            remainingNText = String.format(Locale.US, "%.2f lb N", remainingN),
         )
     }
 

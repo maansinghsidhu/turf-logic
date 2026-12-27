@@ -124,14 +124,15 @@ class WeedAiIdentifier(private val context: Context) {
     private fun decodeScaledBitmap(uri: Uri): Bitmap? {
         val bytes = context.contentResolver.openInputStream(uri)?.use { stream ->
             stream.readBytes()
-        } ?: return null
-        if (bytes.isEmpty()) return null
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-        val maxDim = max(bounds.outWidth, bounds.outHeight)
-        val sampleSize = if (maxDim > 1024) max(1, maxDim / 1024) else 1
-        val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
-        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+        }?.takeIf { it.isNotEmpty() }
+        return bytes?.let { data ->
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(data, 0, data.size, bounds)
+            val maxDim = max(bounds.outWidth, bounds.outHeight)
+            val sampleSize = if (maxDim > 1024) max(1, maxDim / 1024) else 1
+            val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+            BitmapFactory.decodeByteArray(data, 0, data.size, decodeOpts)
+        }
     }
 }
 

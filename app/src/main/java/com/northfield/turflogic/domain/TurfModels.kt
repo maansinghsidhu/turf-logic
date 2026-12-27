@@ -30,14 +30,18 @@ enum class GrowthHabit {
     BUNCH,
 }
 
-enum class TurfCultivar(
-    val displayName: String,
-    val seasonType: TurfSeasonType,
+data class BotanicalProfile(
     val ligule: LiguleType,
     val auricle: AuricleType,
     val vernation: VernationType,
     val primaryHabit: GrowthHabit,
     val leafTipNote: String,
+)
+
+enum class TurfCultivar(
+    val displayName: String,
+    val seasonType: TurfSeasonType,
+    val botany: BotanicalProfile,
     val mowMinInches: Double,
     val mowMaxInches: Double,
     val annualMaxNPer1000: Double,
@@ -46,11 +50,13 @@ enum class TurfCultivar(
     BERMUDA(
         displayName = "Bermudagrass",
         seasonType = TurfSeasonType.WARM_SEASON,
-        ligule = LiguleType.FRINGE_OF_HAIRS,
-        auricle = AuricleType.ABSENT,
-        vernation = VernationType.FOLDED,
-        primaryHabit = GrowthHabit.STOLONS,
-        leafTipNote = "Pointed tip, fine-to-medium blades with both stolons and rhizomes",
+        botany = BotanicalProfile(
+            ligule = LiguleType.FRINGE_OF_HAIRS,
+            auricle = AuricleType.ABSENT,
+            vernation = VernationType.FOLDED,
+            primaryHabit = GrowthHabit.STOLONS,
+            leafTipNote = "Pointed tip, fine-to-medium blades with both stolons and rhizomes",
+        ),
         mowMinInches = 0.75,
         mowMaxInches = 2.0,
         annualMaxNPer1000 = 4.0,
@@ -59,11 +65,13 @@ enum class TurfCultivar(
     ZOYSIA(
         displayName = "Zoysiagrass",
         seasonType = TurfSeasonType.WARM_SEASON,
-        ligule = LiguleType.FRINGE_OF_HAIRS,
-        auricle = AuricleType.ABSENT,
-        vernation = VernationType.ROLLED,
-        primaryHabit = GrowthHabit.STOLONS,
-        leafTipNote = "Stiff, needle-like pointed blades; dense carpet via stolons & rhizomes",
+        botany = BotanicalProfile(
+            ligule = LiguleType.FRINGE_OF_HAIRS,
+            auricle = AuricleType.ABSENT,
+            vernation = VernationType.ROLLED,
+            primaryHabit = GrowthHabit.STOLONS,
+            leafTipNote = "Stiff, needle-like pointed blades; dense carpet via stolons & rhizomes",
+        ),
         mowMinInches = 1.0,
         mowMaxInches = 2.5,
         annualMaxNPer1000 = 2.5,
@@ -72,11 +80,13 @@ enum class TurfCultivar(
     ST_AUGUSTINE(
         displayName = "St. Augustinegrass",
         seasonType = TurfSeasonType.WARM_SEASON,
-        ligule = LiguleType.FRINGE_OF_HAIRS,
-        auricle = AuricleType.ABSENT,
-        vernation = VernationType.FOLDED,
-        primaryHabit = GrowthHabit.STOLONS,
-        leafTipNote = "Broad coarse blade, pinched petiole base, boat-shaped tip",
+        botany = BotanicalProfile(
+            ligule = LiguleType.FRINGE_OF_HAIRS,
+            auricle = AuricleType.ABSENT,
+            vernation = VernationType.FOLDED,
+            primaryHabit = GrowthHabit.STOLONS,
+            leafTipNote = "Broad coarse blade, pinched petiole base, boat-shaped tip",
+        ),
         mowMinInches = 3.0,
         mowMaxInches = 4.0,
         annualMaxNPer1000 = 3.5,
@@ -85,11 +95,13 @@ enum class TurfCultivar(
     TALL_FESCUE(
         displayName = "Turf-Type Tall Fescue",
         seasonType = TurfSeasonType.COOL_SEASON,
-        ligule = LiguleType.MEMBRANOUS,
-        auricle = AuricleType.SHORT,
-        vernation = VernationType.ROLLED,
-        primaryHabit = GrowthHabit.BUNCH,
-        leafTipNote = "Prominent vertical ribs on upper blade, serrated edges, bunch-type",
+        botany = BotanicalProfile(
+            ligule = LiguleType.MEMBRANOUS,
+            auricle = AuricleType.SHORT,
+            vernation = VernationType.ROLLED,
+            primaryHabit = GrowthHabit.BUNCH,
+            leafTipNote = "Prominent vertical ribs on upper blade, serrated edges, bunch-type",
+        ),
         mowMinInches = 3.0,
         mowMaxInches = 4.0,
         annualMaxNPer1000 = 3.5,
@@ -98,11 +110,13 @@ enum class TurfCultivar(
     KENTUCKY_BLUEGRASS(
         displayName = "Kentucky Bluegrass",
         seasonType = TurfSeasonType.COOL_SEASON,
-        ligule = LiguleType.MEMBRANOUS,
-        auricle = AuricleType.ABSENT,
-        vernation = VernationType.FOLDED,
-        primaryHabit = GrowthHabit.RHIZOMES,
-        leafTipNote = "Distinctive boat-shaped leaf tip with dual translucent midrib lines",
+        botany = BotanicalProfile(
+            ligule = LiguleType.MEMBRANOUS,
+            auricle = AuricleType.ABSENT,
+            vernation = VernationType.FOLDED,
+            primaryHabit = GrowthHabit.RHIZOMES,
+            leafTipNote = "Distinctive boat-shaped leaf tip with dual translucent midrib lines",
+        ),
         mowMinInches = 2.5,
         mowMaxInches = 3.5,
         annualMaxNPer1000 = 4.0,
@@ -111,16 +125,25 @@ enum class TurfCultivar(
     PERENNIAL_RYEGRASS(
         displayName = "Perennial Ryegrass",
         seasonType = TurfSeasonType.COOL_SEASON,
-        ligule = LiguleType.MEMBRANOUS,
-        auricle = AuricleType.CLASPING,
-        vernation = VernationType.FOLDED,
-        primaryHabit = GrowthHabit.BUNCH,
-        leafTipNote = "Glossy dark-green underside, reddish stem base, narrow clasping auricles",
+        botany = BotanicalProfile(
+            ligule = LiguleType.MEMBRANOUS,
+            auricle = AuricleType.CLASPING,
+            vernation = VernationType.FOLDED,
+            primaryHabit = GrowthHabit.BUNCH,
+            leafTipNote = "Glossy dark-green underside, reddish stem base, narrow clasping auricles",
+        ),
         mowMinInches = 2.0,
         mowMaxInches = 3.0,
         annualMaxNPer1000 = 3.5,
         activeMonths = setOf(3, 4, 5, 9, 10, 11),
     ),
+    ;
+
+    val ligule: LiguleType get() = botany.ligule
+    val auricle: AuricleType get() = botany.auricle
+    val vernation: VernationType get() = botany.vernation
+    val primaryHabit: GrowthHabit get() = botany.primaryHabit
+    val leafTipNote: String get() = botany.leafTipNote
 }
 
 enum class SpreaderModel(val displayName: String, val maxDial: Double, val dialStep: Double) {

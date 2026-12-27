@@ -18,6 +18,7 @@ import java.io.FileOutputStream
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 class TurfReportExporter(private val context: Context) {
 
@@ -103,8 +104,8 @@ class TurfReportExporter(private val context: Context) {
             )
             y += 18f
             canvas.drawText(
-                "Annual N Applied: ${String.format("%.2f", ytdN)} / ${cultivar.annualMaxNPer1000} lb/1000 sq ft | " +
-                    "Soil Temp: ${soilTempF.toInt()} F",
+                "Annual N Applied: ${String.format(Locale.US, "%.2f", ytdN)} / " +
+                    "${cultivar.annualMaxNPer1000} lb/1000 sq ft | Soil Temp: ${soilTempF.toInt()} F",
                 36f,
                 y,
                 bodyPaint,
@@ -117,8 +118,8 @@ class TurfReportExporter(private val context: Context) {
             applications.take(22).forEach { app ->
                 val date = dateFmt.format(Instant.ofEpochMilli(app.appliedAtEpochMs))
                 val line = "$date | ${app.productName} (${app.nPercent.toInt()}-${app.pPercent.toInt()}-" +
-                    "${app.kPercent.toInt()}) | ${String.format("%.2f", app.targetNPer1000)} lb N/1k | " +
-                    "${String.format("%.1f", app.productLbsApplied)} lbs | Dial ${app.spreaderSetting}"
+                    "${app.kPercent.toInt()}) | ${String.format(Locale.US, "%.2f", app.targetNPer1000)} lb N/1k | " +
+                    "${String.format(Locale.US, "%.1f", app.productLbsApplied)} lbs | Dial ${app.spreaderSetting}"
                 canvas.drawText(line.take(92), 36f, y, bodyPaint)
                 y += 18f
             }

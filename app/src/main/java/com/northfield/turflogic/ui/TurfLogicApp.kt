@@ -4,16 +4,12 @@ import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Grass
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -40,6 +35,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -55,18 +51,6 @@ import com.northfield.turflogic.ui.screens.SettingsScreen
 import com.northfield.turflogic.ui.theme.LocalTurfPalette
 import com.northfield.turflogic.ui.theme.TurfLogicTheme
 import com.northfield.turflogic.ui.theme.TurfMonoStyle
-
-enum class TurfDestination(
-    val route: String,
-    val labelRes: Int,
-    val icon: ImageVector,
-    val tag: String,
-) {
-    DIAL("dial", R.string.nav_dial, Icons.Default.Speed, "nav_dial"),
-    ALMANAC("almanac", R.string.nav_almanac, Icons.Default.CalendarMonth, "nav_almanac"),
-    FIELD_KEY("field_key", R.string.nav_field_key, Icons.Default.Grass, "nav_field_key"),
-    SETTINGS("settings", R.string.nav_settings, Icons.Default.Settings, "nav_settings"),
-}
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -85,11 +69,8 @@ fun TurfLogicApp(
             viewModel.dismissBanner()
         }
     }
-
     LaunchedEffect(state.shareExportEvent) {
-        val event = state.shareExportEvent
-        if (event != null) {
-            val (uri, mime) = event
+        state.shareExportEvent?.let { (uri, mime) ->
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = mime
                 putExtra(Intent.EXTRA_STREAM, uri)
@@ -113,98 +94,24 @@ fun TurfLogicApp(
         val currentRoute = backStackEntry?.destination?.route ?: initialRoute
 
         Scaffold(
-            modifier = Modifier
-                .fillMaxSize()
-                .semantics { testTagsAsResourceId = true },
+            modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             topBar = { AgronomyTopRibbon(state = state, onOpenPaywall = viewModel::openPaywall) },
-            bottomBar = {
-                NavigationBar {
-                    TurfDestination.entries.forEach { dest ->
-                        NavigationBarItem(
-                            selected = currentRoute == dest.route,
-                            onClick = {
-                                navController.navigate(dest.route) {
-                                    popUpTo(TurfDestination.DIAL.route) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(dest.icon, contentDescription = null) },
-                            label = { Text(stringResource(dest.labelRes)) },
-                            modifier = Modifier.testTag(dest.tag),
-                        )
-                    }
-                }
-            },
+            bottomBar = { TurfBottomBar(currentRoute = currentRoute, navController = navController) },
         ) { innerPadding ->
             if (state.isLoading) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
+                    modifier = Modifier.fillMaxSize().padding(innerPadding),
                     contentAlignment = Alignment.Center,
-                ) {
-                    CircularProgressIndicator()
-                }
+                ) { CircularProgressIndicator() }
             } else {
-                NavHost(
+                TurfNavHost(
                     navController = navController,
-                    startDestination = initialRoute,
-                    modifier = Modifier.padding(innerPadding),
-                ) {
-                    composable(TurfDestination.DIAL.route) {
-                        DialScreen(
-                            state = state,
-                            onTargetNChange = viewModel::updateTargetN,
-                            onApplyPreset = viewModel::applyNpkPreset,
-                            onUpdateBagRatio = viewModel::updateBagAndRatio,
-                            onUpdateZone = { cultivar, area, spreader ->
-                                viewModel.updateActiveZoneDetails(cultivar, area, spreader)
-                            },
-                            onLogApplication = viewModel::logCurrentApplication,
-                        )
-                    }
-                    composable(TurfDestination.ALMANAC.route) {
-                        AlmanacScreen(
-                            state = state,
-                            onSoilTempChange = viewModel::updateSoilTempF,
-                            onDeleteApplication = viewModel::deleteApplication,
-                            onExportCsv = viewModel::exportCsv,
-                            onExportPdf = viewModel::exportBrandedPdf,
-                            onOpenDial = {
-                                navController.navigate(TurfDestination.DIAL.route) {
-                                    launchSingleTop = true
-                                }
-                            },
-                        )
-                    }
-                    composable(TurfDestination.FIELD_KEY.route) {
-                        FieldKeyScreen(
-                            state = state,
-                            onUpdateFilter = viewModel::updateKeyFilter,
-                            onLogWeedObservation = viewModel::logWeedObservation,
-                            onRunAiScan = viewModel::runAiWeedIdentification,
-                            onOpenPaywall = viewModel::openPaywall,
-                        )
-                    }
-                    composable(TurfDestination.SETTINGS.route) {
-                        SettingsScreen(
-                            state = state,
-                            onSelectZone = viewModel::selectZone,
-                            onAddZone = viewModel::addZone,
-                            onDeleteZone = viewModel::deleteZone,
-                            onOpenPaywall = viewModel::openPaywall,
-                            onToggleProPreview = viewModel::setProPreviewEnabled,
-                            onToggleMetric = viewModel::setUseMetric,
-                            onToggleDynamicColor = viewModel::setDynamicColor,
-                            onSelectThemeMode = viewModel::setThemeMode,
-                            onSignInGoogle = viewModel::signInGoogle,
-                            onSignOutGoogle = viewModel::signOutGoogle,
-                            onSyncCloudNow = viewModel::syncCloudNow,
-                        )
-                    }
-                }
+                    initialRoute = initialRoute,
+                    innerPadding = innerPadding,
+                    state = state,
+                    viewModel = viewModel,
+                )
             }
         }
 
@@ -217,6 +124,93 @@ fun TurfLogicApp(
                 onRestorePurchases = viewModel::restorePurchases,
                 onToggleProPreview = viewModel::setProPreviewEnabled,
                 onDismiss = viewModel::closePaywall,
+            )
+        }
+    }
+}
+
+@Composable
+private fun TurfBottomBar(
+    currentRoute: String,
+    navController: NavHostController,
+) {
+    NavigationBar {
+        TurfDestination.entries.forEach { dest ->
+            NavigationBarItem(
+                selected = currentRoute == dest.route,
+                onClick = {
+                    navController.navigate(dest.route) {
+                        popUpTo(TurfDestination.DIAL.route) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                icon = { Icon(dest.icon, contentDescription = null) },
+                label = { Text(stringResource(dest.labelRes)) },
+                modifier = Modifier.testTag(dest.tag),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TurfNavHost(
+    navController: NavHostController,
+    initialRoute: String,
+    innerPadding: PaddingValues,
+    state: TurfUiState,
+    viewModel: TurfLogicViewModel,
+) {
+    NavHost(
+        navController = navController,
+        startDestination = initialRoute,
+        modifier = Modifier.padding(innerPadding),
+    ) {
+        composable(TurfDestination.DIAL.route) {
+            DialScreen(
+                state = state,
+                onTargetNChange = viewModel::updateTargetN,
+                onApplyPreset = viewModel::applyNpkPreset,
+                onUpdateBagRatio = viewModel::updateBagAndRatio,
+                onUpdateZone = { cultivar, area, spreader ->
+                    viewModel.updateActiveZoneDetails(cultivar, area, spreader)
+                },
+                onLogApplication = viewModel::logCurrentApplication,
+            )
+        }
+        composable(TurfDestination.ALMANAC.route) {
+            AlmanacScreen(
+                state = state,
+                onSoilTempChange = viewModel::updateSoilTempF,
+                onDeleteApplication = viewModel::deleteApplication,
+                onExportCsv = viewModel::exportCsv,
+                onExportPdf = viewModel::exportBrandedPdf,
+                onOpenDial = { navController.navigate(TurfDestination.DIAL.route) { launchSingleTop = true } },
+            )
+        }
+        composable(TurfDestination.FIELD_KEY.route) {
+            FieldKeyScreen(
+                state = state,
+                onUpdateFilter = viewModel::updateKeyFilter,
+                onLogWeedObservation = viewModel::logWeedObservation,
+                onRunAiScan = viewModel::runAiWeedIdentification,
+                onOpenPaywall = viewModel::openPaywall,
+            )
+        }
+        composable(TurfDestination.SETTINGS.route) {
+            SettingsScreen(
+                state = state,
+                onSelectZone = viewModel::selectZone,
+                onAddZone = viewModel::addZone,
+                onDeleteZone = viewModel::deleteZone,
+                onOpenPaywall = viewModel::openPaywall,
+                onToggleProPreview = viewModel::setProPreviewEnabled,
+                onToggleMetric = viewModel::setUseMetric,
+                onToggleDynamicColor = viewModel::setDynamicColor,
+                onSelectThemeMode = viewModel::setThemeMode,
+                onSignInGoogle = viewModel::signInGoogle,
+                onSignOutGoogle = viewModel::signOutGoogle,
+                onSyncCloudNow = viewModel::syncCloudNow,
             )
         }
     }
@@ -261,21 +255,13 @@ private fun AgronomyTopRibbon(
                 )
             }
             Surface(
-                color = if (state.tier == AppTier.PRO) {
-                    palette.harvestBrass
-                } else {
-                    MaterialTheme.colorScheme.primaryContainer
-                },
+                color = if (state.tier == AppTier.PRO) palette.harvestBrass else MaterialTheme.colorScheme.primaryContainer,
                 shape = MaterialTheme.shapes.small,
                 onClick = onOpenPaywall,
                 modifier = Modifier.testTag("badge_tier_header"),
             ) {
                 Text(
-                    text = if (state.tier == AppTier.PRO) {
-                        stringResource(R.string.badge_pro)
-                    } else {
-                        stringResource(R.string.badge_free)
-                    },
+                    text = stringResource(if (state.tier == AppTier.PRO) R.string.badge_pro else R.string.badge_free),
                     style = MaterialTheme.typography.labelLarge,
                     color = if (state.tier == AppTier.PRO) {
                         palette.onHarvestBrass

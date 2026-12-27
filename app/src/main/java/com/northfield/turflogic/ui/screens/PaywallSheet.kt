@@ -55,10 +55,7 @@ fun PaywallSheet(
     onToggleProPreview: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val activity = context as? Activity
-    val colors = MaterialTheme.colorScheme
-    val palette = LocalTurfPalette.current
+    val activity = LocalContext.current as? Activity
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -69,178 +66,166 @@ fun PaywallSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.paywall_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = colors.onSurface,
-                    )
-                    Text(
-                        text = stringResource(R.string.paywall_subtitle),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.onSurfaceVariant,
-                    )
-                }
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("btn_close_paywall"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(R.string.cd_close),
-                    )
-                }
-            }
-
+            PaywallHeaderRow(onDismiss = onDismiss)
             ProBenefitRow(stringResource(R.string.paywall_benefit_ai))
             ProBenefitRow(stringResource(R.string.paywall_benefit_zones))
             ProBenefitRow(stringResource(R.string.paywall_benefit_pdf))
             ProBenefitRow(stringResource(R.string.paywall_benefit_sync))
 
             offers.forEach { offer ->
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    border = if (offer.isBestValue) {
-                        BorderStroke(2.dp, palette.harvestBrass)
-                    } else {
-                        BorderStroke(1.dp, colors.outlineVariant)
-                    },
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (offer.isBestValue) {
-                            colors.secondaryContainer.copy(alpha = 0.45f)
-                        } else {
-                            colors.surfaceContainerLow
-                        },
-                    ),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = offer.title,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = colors.onSurface,
-                                )
-                                if (offer.isBestValue) {
-                                    Surface(
-                                        color = palette.harvestBrass,
-                                        shape = MaterialTheme.shapes.small,
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.paywall_best_value),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = palette.onHarvestBrass,
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                                        )
-                                    }
-                                }
-                            }
-                            Text(
-                                text = "${offer.formattedPrice} ${offer.periodLabel}",
-                                style = TurfMonoStyle.copy(fontWeight = FontWeight.Bold),
-                                color = colors.primary,
-                            )
-                        }
-                        Button(
-                            onClick = {
-                                if (activity != null) {
-                                    onSelectOffer(activity, offer.productId)
-                                }
-                            },
-                            modifier = Modifier.testTag("btn_buy_${offer.productId}"),
-                        ) {
-                            Text(stringResource(R.string.paywall_select_plan))
-                        }
-                    }
-                }
+                PaywallOfferCard(
+                    offer = offer,
+                    onChoose = { if (activity != null) onSelectOffer(activity, offer.productId) },
+                )
             }
-
-            Surface(
-                color = colors.surfaceContainer,
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.settings_pro_preview_title),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = colors.onSurface,
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_pro_preview_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = proPreviewEnabled,
-                        onCheckedChange = onToggleProPreview,
-                        modifier = Modifier.testTag("switch_paywall_pro_preview"),
-                    )
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                OutlinedButton(
-                    onClick = onRestorePurchases,
-                    modifier = Modifier.testTag("btn_restore_purchases"),
-                ) {
-                    Text(stringResource(R.string.paywall_restore))
-                }
-                TextButton(onClick = onDismiss) {
-                    Text(
-                        text = if (tier == AppTier.PRO) {
-                            stringResource(R.string.btn_done)
-                        } else {
-                            stringResource(R.string.paywall_continue_free)
-                        },
-                    )
-                }
-            }
+            PaywallPreviewToggleRow(
+                proPreviewEnabled = proPreviewEnabled,
+                onToggleProPreview = onToggleProPreview,
+            )
+            PaywallFooterRow(
+                tier = tier,
+                onRestorePurchases = onRestorePurchases,
+                onDismiss = onDismiss,
+            )
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
 
 @Composable
-private fun ProBenefitRow(text: String) {
+private fun PaywallHeaderRow(onDismiss: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
     Row(
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            imageVector = Icons.Default.CheckCircle,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-        )
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineMedium)
+            Text(
+                text = stringResource(R.string.paywall_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+            )
+        }
+        IconButton(onClick = onDismiss, modifier = Modifier.testTag("btn_close_paywall")) {
+            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cd_close))
+        }
+    }
+}
+
+@Composable
+private fun PaywallOfferCard(offer: ProOfferUi, onChoose: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val palette = LocalTurfPalette.current
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        border = if (offer.isBestValue) {
+            BorderStroke(2.dp, palette.harvestBrass)
+        } else {
+            BorderStroke(1.dp, colors.outlineVariant)
+        },
+        colors = CardDefaults.cardColors(
+            containerColor = if (offer.isBestValue) {
+                colors.secondaryContainer.copy(alpha = 0.45f)
+            } else {
+                colors.surfaceContainerLow
+            },
+        ),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(text = offer.title, style = MaterialTheme.typography.titleMedium)
+                    if (offer.isBestValue) {
+                        Surface(color = palette.harvestBrass, shape = MaterialTheme.shapes.small) {
+                            Text(
+                                text = stringResource(R.string.paywall_best_value),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.onHarvestBrass,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
+                }
+                Text(
+                    text = "${offer.formattedPrice} ${offer.periodLabel}",
+                    style = TurfMonoStyle.copy(fontWeight = FontWeight.Bold),
+                    color = colors.primary,
+                )
+            }
+            Button(onClick = onChoose, modifier = Modifier.testTag("btn_buy_${offer.productId}")) {
+                Text(stringResource(R.string.paywall_select_plan))
+            }
+        }
+    }
+}
+
+@Composable
+private fun PaywallPreviewToggleRow(
+    proPreviewEnabled: Boolean,
+    onToggleProPreview: (Boolean) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(color = colors.surfaceContainer, shape = MaterialTheme.shapes.medium) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.settings_pro_preview_title),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                Text(
+                    text = stringResource(R.string.settings_pro_preview_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+            Switch(
+                checked = proPreviewEnabled,
+                onCheckedChange = onToggleProPreview,
+                modifier = Modifier.testTag("switch_paywall_pro_preview"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PaywallFooterRow(
+    tier: AppTier,
+    onRestorePurchases: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        OutlinedButton(onClick = onRestorePurchases, modifier = Modifier.testTag("btn_restore_purchases")) {
+            Text(stringResource(R.string.paywall_restore))
+        }
+        TextButton(onClick = onDismiss) {
+            Text(
+                stringResource(if (tier == AppTier.PRO) R.string.btn_done else R.string.paywall_continue_free),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ProBenefitRow(text: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Default.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Text(text = text, style = MaterialTheme.typography.bodyMedium)
     }
 }

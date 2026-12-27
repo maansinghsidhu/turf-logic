@@ -10,7 +10,6 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -18,30 +17,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.northfield.turflogic.data.local.ThemePreference
-
-data class TurfExtendedPalette(
-    val harvestBrass: Color,
-    val onHarvestBrass: Color,
-    val soilPrimeTeal: Color,
-    val warningAmber: Color,
-    val warningContainer: Color,
-    val onWarningContainer: Color,
-    val dangerRed: Color,
-    val dialTrack: Color,
-)
-
-val LocalTurfPalette = staticCompositionLocalOf {
-    TurfExtendedPalette(
-        harvestBrass = Color(0xFFC68B2C),
-        onHarvestBrass = Color(0xFF1A1405),
-        soilPrimeTeal = Color(0xFF2D6A74),
-        warningAmber = Color(0xFF9A5B00),
-        warningContainer = Color(0xFFF6E3BA),
-        onWarningContainer = Color(0xFF362100),
-        dangerRed = Color(0xFFB3261E),
-        dialTrack = Color(0xFFD5E2D0),
-    )
-}
 
 private val LightColors = lightColorScheme(
     primary = Color(0xFF2B7A3E),

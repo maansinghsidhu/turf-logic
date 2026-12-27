@@ -54,10 +54,12 @@ import com.northfield.turflogic.domain.GrowthHabit
 import com.northfield.turflogic.domain.HerbicideSafetyLevel
 import com.northfield.turflogic.domain.LiguleType
 import com.northfield.turflogic.domain.VernationType
+import com.northfield.turflogic.domain.WeedAiAnalysis
 import com.northfield.turflogic.domain.WeedSafetyEvaluation
 import com.northfield.turflogic.ui.KeyFilterState
 import com.northfield.turflogic.ui.TurfUiState
 import com.northfield.turflogic.ui.theme.LocalTurfPalette
+import java.util.Locale
 
 @Composable
 fun FieldKeyScreen(
@@ -72,9 +74,7 @@ fun FieldKeyScreen(
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
     ) { uri ->
-        if (uri != null) {
-            onRunAiScan(uri)
-        }
+        if (uri != null) onRunAiScan(uri)
     }
 
     Column(
@@ -90,25 +90,19 @@ fun FieldKeyScreen(
                 onClick = { selectedSection = 0 },
                 shape = SegmentedButtonDefaults.itemShape(index = 0, count = 3),
                 modifier = Modifier.testTag("seg_weed_safety"),
-            ) {
-                Text(stringResource(R.string.key_tab_weeds))
-            }
+            ) { Text(stringResource(R.string.key_tab_weeds)) }
             SegmentedButton(
                 selected = selectedSection == 1,
                 onClick = { selectedSection = 1 },
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 3),
                 modifier = Modifier.testTag("seg_botanical_key"),
-            ) {
-                Text(stringResource(R.string.key_tab_botanical))
-            }
+            ) { Text(stringResource(R.string.key_tab_botanical)) }
             SegmentedButton(
                 selected = selectedSection == 2,
                 onClick = { selectedSection = 2 },
                 shape = SegmentedButtonDefaults.itemShape(index = 2, count = 3),
                 modifier = Modifier.testTag("seg_ai_weed_id"),
-            ) {
-                Text(stringResource(R.string.key_tab_ai_id))
-            }
+            ) { Text(stringResource(R.string.key_tab_ai_id)) }
         }
 
         when (selectedSection) {
@@ -117,10 +111,7 @@ fun FieldKeyScreen(
                 onSearchChange = { q -> onUpdateFilter { it.copy(weedSearchQuery = q) } },
                 onLogWeed = onLogWeedObservation,
             )
-            1 -> BotanicalKeySection(
-                state = state,
-                onUpdateFilter = onUpdateFilter,
-            )
+            1 -> BotanicalKeySection(state = state, onUpdateFilter = onUpdateFilter)
             else -> AiWeedScannerSection(
                 state = state,
                 onPickPhoto = {
@@ -149,11 +140,8 @@ private fun WeedSafetySection(
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         label = { Text(stringResource(R.string.key_search_weeds_hint)) },
         singleLine = true,
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("input_weed_search"),
+        modifier = Modifier.fillMaxWidth().testTag("input_weed_search"),
     )
-
     Text(
         text = stringResource(
             R.string.key_safety_context_fmt,
@@ -163,17 +151,13 @@ private fun WeedSafetySection(
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
     )
-
     if (state.weedEvaluations.isEmpty()) {
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
             shape = MaterialTheme.shapes.medium,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(
-                text = stringResource(R.string.key_no_weeds_matched),
-                modifier = Modifier.padding(14.dp),
-            )
+            Text(text = stringResource(R.string.key_no_weeds_matched), modifier = Modifier.padding(14.dp))
         }
     } else {
         state.weedEvaluations.forEach { eval ->
@@ -189,31 +173,18 @@ private fun WeedEvaluationCard(
 ) {
     val colors = MaterialTheme.colorScheme
     val palette = LocalTurfPalette.current
-    val (badgeBg, badgeFg, badgeText) = when (eval.safetyLevel) {
-        HerbicideSafetyLevel.TURF_SAFE -> Triple(
-            colors.primaryContainer,
-            colors.onPrimaryContainer,
-            stringResource(R.string.safety_turf_safe),
-        )
-        HerbicideSafetyLevel.CAUTION_SPOT -> Triple(
-            palette.warningContainer,
-            palette.onWarningContainer,
-            stringResource(R.string.safety_caution_spot),
-        )
-        HerbicideSafetyLevel.DO_NOT_APPLY -> Triple(
-            colors.errorContainer,
-            colors.onErrorContainer,
-            stringResource(R.string.safety_do_not_apply),
-        )
+    val (badgeBg, badgeFg, badgeRes) = when (eval.safetyLevel) {
+        HerbicideSafetyLevel.TURF_SAFE ->
+            Triple(colors.primaryContainer, colors.onPrimaryContainer, R.string.safety_turf_safe)
+        HerbicideSafetyLevel.CAUTION_SPOT ->
+            Triple(palette.warningContainer, palette.onWarningContainer, R.string.safety_caution_spot)
+        HerbicideSafetyLevel.DO_NOT_APPLY ->
+            Triple(colors.errorContainer, colors.onErrorContainer, R.string.safety_do_not_apply)
     }
 
-    Card(
-        colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow),
-    ) {
+    Card(colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow)) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Row(
@@ -222,22 +193,16 @@ private fun WeedEvaluationCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = eval.weed.commonName,
-                        style = MaterialTheme.typography.titleMedium,
-                    )
+                    Text(text = eval.weed.commonName, style = MaterialTheme.typography.titleMedium)
                     Text(
                         text = "${eval.weed.botanicalName} · ${eval.weed.category}",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )
                 }
-                Surface(
-                    color = badgeBg,
-                    shape = MaterialTheme.shapes.small,
-                ) {
+                Surface(color = badgeBg, shape = MaterialTheme.shapes.small) {
                     Text(
-                        text = badgeText,
+                        text = stringResource(badgeRes),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = badgeFg,
@@ -247,117 +212,66 @@ private fun WeedEvaluationCard(
                     )
                 }
             }
-            Text(
-                text = eval.weed.keyTraits,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-            )
+            Text(text = eval.weed.keyTraits, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             Text(
                 text = stringResource(R.string.key_recommended_active_fmt, eval.recommendedActive),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
             )
-            Text(
-                text = eval.safetyReason,
-                style = MaterialTheme.typography.bodySmall,
-                color = badgeFg,
-            )
-            OutlinedButton(
-                onClick = onLogWeed,
-                modifier = Modifier.testTag("btn_log_weed_${eval.weed.id}"),
-            ) {
+            Text(text = eval.safetyReason, style = MaterialTheme.typography.bodySmall, color = badgeFg)
+            OutlinedButton(onClick = onLogWeed, modifier = Modifier.testTag("btn_log_weed_${eval.weed.id}")) {
                 Icon(Icons.Default.BookmarkAdd, contentDescription = null)
-                Text(
-                    text = stringResource(R.string.btn_log_weed_check),
-                    modifier = Modifier.padding(start = 6.dp),
-                )
+                Text(text = stringResource(R.string.btn_log_weed_check), modifier = Modifier.padding(start = 6.dp))
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BotanicalKeySection(
     state: TurfUiState,
     onUpdateFilter: ((KeyFilterState) -> KeyFilterState) -> Unit,
 ) {
     val filter = state.keyFilter
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-    ) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = stringResource(R.string.botanical_ligule_title),
-                style = MaterialTheme.typography.labelLarge,
+            TraitFilterRow(
+                title = stringResource(R.string.botanical_ligule_title),
+                options = LiguleType.entries,
+                selected = filter.ligule,
+                labelOf = { it.name.replace("_", " ") },
+                onToggle = { l -> onUpdateFilter { it.copy(ligule = if (it.ligule == l) null else l) } },
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                LiguleType.entries.forEach { l ->
-                    FilterChip(
-                        selected = filter.ligule == l,
-                        onClick = { onUpdateFilter { it.copy(ligule = if (it.ligule == l) null else l) } },
-                        label = { Text(l.name.replace("_", " ")) },
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.botanical_vernation_title),
-                style = MaterialTheme.typography.labelLarge,
+            TraitFilterRow(
+                title = stringResource(R.string.botanical_vernation_title),
+                options = VernationType.entries,
+                selected = filter.vernation,
+                labelOf = { it.name },
+                onToggle = { v -> onUpdateFilter { it.copy(vernation = if (it.vernation == v) null else v) } },
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                VernationType.entries.forEach { v ->
-                    FilterChip(
-                        selected = filter.vernation == v,
-                        onClick = { onUpdateFilter { it.copy(vernation = if (it.vernation == v) null else v) } },
-                        label = { Text(v.name) },
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.botanical_auricle_title),
-                style = MaterialTheme.typography.labelLarge,
+            TraitFilterRow(
+                title = stringResource(R.string.botanical_auricle_title),
+                options = AuricleType.entries,
+                selected = filter.auricle,
+                labelOf = { it.name },
+                onToggle = { a -> onUpdateFilter { it.copy(auricle = if (it.auricle == a) null else a) } },
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AuricleType.entries.forEach { a ->
-                    FilterChip(
-                        selected = filter.auricle == a,
-                        onClick = { onUpdateFilter { it.copy(auricle = if (it.auricle == a) null else a) } },
-                        label = { Text(a.name) },
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.botanical_habit_title),
-                style = MaterialTheme.typography.labelLarge,
+            TraitFilterRow(
+                title = stringResource(R.string.botanical_habit_title),
+                options = GrowthHabit.entries,
+                selected = filter.habit,
+                labelOf = { it.name },
+                onToggle = { h -> onUpdateFilter { it.copy(habit = if (it.habit == h) null else h) } },
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                GrowthHabit.entries.forEach { h ->
-                    FilterChip(
-                        selected = filter.habit == h,
-                        onClick = { onUpdateFilter { it.copy(habit = if (it.habit == h) null else h) } },
-                        label = { Text(h.name) },
-                    )
-                }
-            }
         }
     }
-
     state.matchedCultivars.forEach { cultivar ->
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        ) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(14.dp),
+                modifier = Modifier.fillMaxWidth().padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
@@ -373,12 +287,33 @@ private fun BotanicalKeySection(
                     text = stringResource(
                         R.string.botanical_specs_fmt,
                         "${cultivar.mowMinInches}–${cultivar.mowMaxInches}",
-                        String.format("%.1f", cultivar.annualMaxNPer1000),
+                        String.format(Locale.US, "%.1f", cultivar.annualMaxNPer1000),
                     ),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun <T> TraitFilterRow(
+    title: String,
+    options: List<T>,
+    selected: T?,
+    labelOf: (T) -> String,
+    onToggle: (T) -> Unit,
+) {
+    Text(text = title, style = MaterialTheme.typography.labelLarge)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { opt ->
+            FilterChip(
+                selected = selected == opt,
+                onClick = { onToggle(opt) },
+                label = { Text(labelOf(opt)) },
+            )
         }
     }
 }
@@ -390,67 +325,24 @@ private fun AiWeedScannerSection(
     onRunPreviewScan: () -> Unit,
     onOpenPaywall: () -> Unit,
 ) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-    ) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = stringResource(R.string.ai_scanner_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Text(text = stringResource(R.string.ai_scanner_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 text = stringResource(R.string.ai_scanner_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
-            if (state.tier == AppTier.PRO) {
-                Button(
-                    onClick = onPickPhoto,
-                    enabled = !state.isAiAnalyzing,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("btn_pick_weed_photo"),
-                ) {
-                    Icon(Icons.Default.PhotoLibrary, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.btn_pick_photo_gemini),
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-                OutlinedButton(
-                    onClick = onRunPreviewScan,
-                    enabled = !state.isAiAnalyzing,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("btn_run_ai_sample_scan"),
-                ) {
-                    Icon(Icons.Default.AutoAwesome, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.btn_run_sample_ai_check),
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-            } else {
-                Button(
-                    onClick = onOpenPaywall,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("btn_unlock_ai_pro"),
-                ) {
-                    Icon(Icons.Default.Lock, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.btn_unlock_ai_pro),
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-            }
-
+            AiScannerButtons(
+                isPro = state.tier == AppTier.PRO,
+                isBusy = state.isAiAnalyzing,
+                onPickPhoto = onPickPhoto,
+                onRunPreviewScan = onRunPreviewScan,
+                onOpenPaywall = onOpenPaywall,
+            )
             if (state.isAiAnalyzing) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -460,42 +352,72 @@ private fun AiWeedScannerSection(
                     Text(stringResource(R.string.ai_analyzing_label))
                 }
             }
+            state.latestAiResult?.let { AiResultCard(res = it) }
+        }
+    }
+}
 
-            state.latestAiResult?.let { res ->
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_ai_result"),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(
-                            text = "${res.identifiedName} (${res.confidencePercent}%)",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = res.botanicalName,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(text = res.diagnosticClues, style = MaterialTheme.typography.bodyMedium)
-                        Text(
-                            text = stringResource(R.string.key_recommended_active_fmt, res.safeControlOption),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            text = res.turfSafetyStatus,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
-            }
+@Composable
+private fun AiScannerButtons(
+    isPro: Boolean,
+    isBusy: Boolean,
+    onPickPhoto: () -> Unit,
+    onRunPreviewScan: () -> Unit,
+    onOpenPaywall: () -> Unit,
+) {
+    if (isPro) {
+        Button(
+            onClick = onPickPhoto,
+            enabled = !isBusy,
+            modifier = Modifier.fillMaxWidth().testTag("btn_pick_weed_photo"),
+        ) {
+            Icon(Icons.Default.PhotoLibrary, contentDescription = null)
+            Text(text = stringResource(R.string.btn_pick_photo_gemini), modifier = Modifier.padding(start = 8.dp))
+        }
+        OutlinedButton(
+            onClick = onRunPreviewScan,
+            enabled = !isBusy,
+            modifier = Modifier.fillMaxWidth().testTag("btn_run_ai_sample_scan"),
+        ) {
+            Icon(Icons.Default.AutoAwesome, contentDescription = null)
+            Text(text = stringResource(R.string.btn_run_sample_ai_check), modifier = Modifier.padding(start = 8.dp))
+        }
+    } else {
+        Button(
+            onClick = onOpenPaywall,
+            modifier = Modifier.fillMaxWidth().testTag("btn_unlock_ai_pro"),
+        ) {
+            Icon(Icons.Default.Lock, contentDescription = null)
+            Text(text = stringResource(R.string.btn_unlock_ai_pro), modifier = Modifier.padding(start = 8.dp))
+        }
+    }
+}
+
+@Composable
+private fun AiResultCard(res: WeedAiAnalysis) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth().testTag("card_ai_result"),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(text = "${res.identifiedName} (${res.confidencePercent}%)", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = res.botanicalName,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(text = res.diagnosticClues, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = stringResource(R.string.key_recommended_active_fmt, res.safeControlOption),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                text = res.turfSafetyStatus,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
     }
 }

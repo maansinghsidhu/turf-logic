@@ -156,29 +156,38 @@ class PlayBillingRepository(
     fun launchPurchaseFlow(activity: Activity, productId: String): Boolean {
         val client = billingClient
         val details = productDetailsMap[productId]
-        if (client == null || !client.isReady || details == null) {
-            _statusMessage.value = "Google Play Billing unavailable offline. Use Test Pro Preview in Settings."
-            return false
+        val offerToken = if (details?.productType == BillingClient.ProductType.SUBS) {
+            details.subscriptionOfferDetails?.firstOrNull()?.offerToken
+        } else {
+            null
         }
-        val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
-            .setProductDetails(details)
-        if (details.productType == BillingClient.ProductType.SUBS) {
-            val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
-            if (offerToken.isNullOrBlank()) {
-                _statusMessage.value = "No active subscription offer found."
-                return false
+        val launched = when {
+            client == null || !client.isReady || details == null -> {
+                _statusMessage.value = "Google Play Billing unavailable offline. Use Test Pro Preview in Settings."
+                false
             }
-            productParamsBuilder.setOfferToken(offerToken)
+            details.productType == BillingClient.ProductType.SUBS && offerToken.isNullOrBlank() -> {
+                _statusMessage.value = "No active subscription offer found."
+                false
+            }
+            else -> {
+                val productParams = BillingFlowParams.ProductDetailsParams.newBuilder()
+                    .setProductDetails(details)
+                    .apply { if (!offerToken.isNullOrBlank()) setOfferToken(offerToken) }
+                    .build()
+                val flowParams = BillingFlowParams.newBuilder()
+                    .setProductDetailsParamsList(listOf(productParams))
+                    .build()
+                val result = client.launchBillingFlow(activity, flowParams)
+                if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+                    _statusMessage.value = result.debugMessage.ifBlank { "Unable to launch checkout." }
+                    false
+                } else {
+                    true
+                }
+            }
         }
-        val flowParams = BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
-            .build()
-        val result = client.launchBillingFlow(activity, flowParams)
-        if (result.responseCode != BillingClient.BillingResponseCode.OK) {
-            _statusMessage.value = result.debugMessage.ifBlank { "Unable to launch checkout." }
-            return false
-        }
-        return true
+        return launched
     }
 
     override fun onPurchasesUpdated(billingResult: BillingResult, purchases: MutableList<Purchase>?) {
@@ -198,7 +207,10 @@ class PlayBillingRepository(
                 _statusMessage.value = "Purchase canceled."
             }
             else -> {
-                _statusMessage.value = billingResult.debugMessage.ifBlank { "Billing error ${billingResult.responseCode}" }
+                val msg = billingResult.debugMessage.ifBlank {
+                    "Billing error ${billingResult.responseCode}"
+                }
+                _statusMessage.value = msg
             }
         }
     }

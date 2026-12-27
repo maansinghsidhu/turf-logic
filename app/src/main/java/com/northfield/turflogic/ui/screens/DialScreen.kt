@@ -53,6 +53,7 @@ import com.northfield.turflogic.ui.TurfUiState
 import com.northfield.turflogic.ui.components.NpkSpreaderDialCanvas
 import com.northfield.turflogic.ui.theme.LocalTurfPalette
 import com.northfield.turflogic.ui.theme.TurfMonoStyle
+import java.util.Locale
 
 @Composable
 fun DialScreen(
@@ -261,16 +262,16 @@ private fun AnnualNitrogenGuardrailBanner(state: TurfUiState) {
     val msg = when {
         res.isCapExceeded -> stringResource(
             R.string.guardrail_exceeded,
-            String.format("%.2f", res.projectedAnnualNPer1000),
-            String.format("%.1f", state.activeZone.cultivar().annualMaxNPer1000),
+            String.format(Locale.US, "%.2f", res.projectedAnnualNPer1000),
+            String.format(Locale.US, "%.1f", state.activeZone.cultivar().annualMaxNPer1000),
         )
         res.isNearCapWarning -> stringResource(
             R.string.guardrail_warning,
-            String.format("%.2f", res.remainingAnnualNPer1000),
+            String.format(Locale.US, "%.2f", res.remainingAnnualNPer1000),
         )
         else -> stringResource(
             R.string.guardrail_ok,
-            String.format("%.2f", res.remainingAnnualNPer1000),
+            String.format(Locale.US, "%.2f", res.remainingAnnualNPer1000),
         )
     }
 
@@ -302,16 +303,16 @@ private fun AnnualNitrogenGuardrailBanner(state: TurfUiState) {
 private fun NpkMetricsStrip(state: TurfUiState, useMetric: Boolean) {
     val res = state.npkResult
     val totalDisplay = if (useMetric) {
-        String.format("%.1f kg", res.totalProductKg)
+        String.format(Locale.US, "%.1f kg", res.totalProductKg)
     } else {
-        String.format("%.1f lb", res.totalProductLbs)
+        String.format(Locale.US, "%.1f lb", res.totalProductLbs)
     }
     val rateDisplay = if (useMetric) {
-        String.format("%.2f kg/100m²", res.productKgPer100SqM)
+        String.format(Locale.US, "%.2f kg/100m²", res.productKgPer100SqM)
     } else {
-        String.format("%.2f lb/1k", res.productLbsPer1000)
+        String.format(Locale.US, "%.2f lb/1k", res.productLbsPer1000)
     }
-    val bagsDisplay = String.format("%.2f (%d)", res.bagsNeeded, res.wholeBagsToBuy)
+    val bagsDisplay = String.format(Locale.US, "%.2f (%d)", res.bagsNeeded, res.wholeBagsToBuy)
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -382,12 +383,6 @@ private fun NpkBagInputCard(
     onApplyPreset: (NpkPreset) -> Unit,
     onUpdateBagRatio: (Double, Double, Double, Double) -> Unit,
 ) {
-    var nText by remember(nPct) { mutableStateOf(nPct.toInt().toString()) }
-    var pText by remember(pPct) { mutableStateOf(pPct.toInt().toString()) }
-    var kText by remember(kPct) { mutableStateOf(kPct.toInt().toString()) }
-    val bagVal = if (useMetric) (bagLbs * TurfAgronomyEngine.LBS_TO_KG).toInt() else bagLbs.toInt()
-    var bagText by remember(bagLbs, useMetric) { mutableStateOf(bagVal.toString()) }
-
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -419,65 +414,83 @@ private fun NpkBagInputCard(
                     )
                 }
             }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = nText,
-                    onValueChange = { raw ->
-                        nText = raw.filter { it.isDigit() }
-                        nText.toDoubleOrNull()?.let { onUpdateBagRatio(it, pPct, kPct, bagLbs) }
-                    },
-                    label = { Text(stringResource(R.string.label_n_pct)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f).testTag("input_n_pct"),
-                )
-                OutlinedTextField(
-                    value = pText,
-                    onValueChange = { raw ->
-                        pText = raw.filter { it.isDigit() }
-                        pText.toDoubleOrNull()?.let { onUpdateBagRatio(nPct, it, kPct, bagLbs) }
-                    },
-                    label = { Text(stringResource(R.string.label_p_pct)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f).testTag("input_p_pct"),
-                )
-                OutlinedTextField(
-                    value = kText,
-                    onValueChange = { raw ->
-                        kText = raw.filter { it.isDigit() }
-                        kText.toDoubleOrNull()?.let { onUpdateBagRatio(nPct, pPct, it, bagLbs) }
-                    },
-                    label = { Text(stringResource(R.string.label_k_pct)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f).testTag("input_k_pct"),
-                )
-                OutlinedTextField(
-                    value = bagText,
-                    onValueChange = { raw ->
-                        bagText = raw.filter { it.isDigit() }
-                        bagText.toDoubleOrNull()?.let { v ->
-                            val lbs = if (useMetric) v / TurfAgronomyEngine.LBS_TO_KG else v
-                            if (lbs >= 1.0) onUpdateBagRatio(nPct, pPct, kPct, lbs)
-                        }
-                    },
-                    label = {
-                        Text(
-                            if (useMetric) {
-                                stringResource(R.string.label_bag_kg)
-                            } else {
-                                stringResource(R.string.label_bag_lbs)
-                            },
-                        )
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1.2f).testTag("input_bag_weight"),
-                )
-            }
+            NpkRatioInputsRow(
+                nPct = nPct,
+                pPct = pPct,
+                kPct = kPct,
+                bagLbs = bagLbs,
+                useMetric = useMetric,
+                onUpdateBagRatio = onUpdateBagRatio,
+            )
         }
+    }
+}
+
+@Composable
+private fun NpkRatioInputsRow(
+    nPct: Double,
+    pPct: Double,
+    kPct: Double,
+    bagLbs: Double,
+    useMetric: Boolean,
+    onUpdateBagRatio: (Double, Double, Double, Double) -> Unit,
+) {
+    var nText by remember(nPct) { mutableStateOf(nPct.toInt().toString()) }
+    var pText by remember(pPct) { mutableStateOf(pPct.toInt().toString()) }
+    var kText by remember(kPct) { mutableStateOf(kPct.toInt().toString()) }
+    val bagVal = if (useMetric) (bagLbs * TurfAgronomyEngine.LBS_TO_KG).toInt() else bagLbs.toInt()
+    var bagText by remember(bagLbs, useMetric) { mutableStateOf(bagVal.toString()) }
+
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = nText,
+            onValueChange = { raw ->
+                nText = raw.filter { it.isDigit() }
+                nText.toDoubleOrNull()?.let { onUpdateBagRatio(it, pPct, kPct, bagLbs) }
+            },
+            label = { Text(stringResource(R.string.label_n_pct)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_n_pct"),
+        )
+        OutlinedTextField(
+            value = pText,
+            onValueChange = { raw ->
+                pText = raw.filter { it.isDigit() }
+                pText.toDoubleOrNull()?.let { onUpdateBagRatio(nPct, it, kPct, bagLbs) }
+            },
+            label = { Text(stringResource(R.string.label_p_pct)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_p_pct"),
+        )
+        OutlinedTextField(
+            value = kText,
+            onValueChange = { raw ->
+                kText = raw.filter { it.isDigit() }
+                kText.toDoubleOrNull()?.let { onUpdateBagRatio(nPct, pPct, it, bagLbs) }
+            },
+            label = { Text(stringResource(R.string.label_k_pct)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_k_pct"),
+        )
+        OutlinedTextField(
+            value = bagText,
+            onValueChange = { raw ->
+                bagText = raw.filter { it.isDigit() }
+                bagText.toDoubleOrNull()?.let { v ->
+                    val lbs = if (useMetric) v / TurfAgronomyEngine.LBS_TO_KG else v
+                    if (lbs >= 1.0) onUpdateBagRatio(nPct, pPct, kPct, lbs)
+                }
+            },
+            label = {
+                Text(stringResource(if (useMetric) R.string.label_bag_kg else R.string.label_bag_lbs))
+            },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1.2f).testTag("input_bag_weight"),
+        )
     }
 }
 

@@ -128,7 +128,7 @@ object TurfCatalog {
             commonName = "Goosegrass (Silver Crabgrass)",
             botanicalName = "Eleusine indica",
             category = "Summer Annual Grass",
-            keyTraits = "Flattened silvery-white center rosette, zipper-like twin finger seedheads; loves compacted turf.",
+            keyTraits = "Flattened silvery-white center rosette, twin-finger seedheads; loves compacted turf.",
             coolSeasonActive = "Fenoxaprop-p-ethyl + Core aeration",
             warmSeasonActive = "Foramsulfuron + Metribuzin (Bermuda) or SpeedZone Southern",
             stAugustineSensitive = true,
