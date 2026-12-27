@@ -112,7 +112,6 @@ fun TurfLogicApp(
                     navController = navController,
                     initialRoute = initialRoute,
                     innerPadding = innerPadding,
-                    state = state,
                     viewModel = viewModel,
                 )
             }
@@ -161,7 +160,6 @@ private fun TurfNavHost(
     navController: NavHostController,
     initialRoute: String,
     innerPadding: PaddingValues,
-    state: TurfUiState,
     viewModel: TurfLogicViewModel,
 ) {
     NavHost(
@@ -172,6 +170,7 @@ private fun TurfNavHost(
         modifier = Modifier.padding(innerPadding),
     ) {
         composable(TurfDestination.DIAL.route) {
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
             DialScreen(
                 state = state,
                 onTargetNChange = viewModel::updateTargetN,
@@ -184,6 +183,7 @@ private fun TurfNavHost(
             )
         }
         composable(TurfDestination.ALMANAC.route) {
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
             AlmanacScreen(
                 state = state,
                 onSoilTempChange = viewModel::updateSoilTempF,
@@ -194,6 +194,7 @@ private fun TurfNavHost(
             )
         }
         composable(TurfDestination.FIELD_KEY.route) {
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
             FieldKeyScreen(
                 state = state,
                 onUpdateFilter = viewModel::updateKeyFilter,
@@ -203,6 +204,7 @@ private fun TurfNavHost(
             )
         }
         composable(TurfDestination.SETTINGS.route) {
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
             SettingsScreen(
                 state = state,
                 onSelectZone = viewModel::selectZone,
