@@ -23,21 +23,21 @@ class TurfLogicUiTest {
             composeRule.onAllNodesWithTag("btn_target_n_plus").fetchSemanticsNodes().isNotEmpty()
         }
 
-        composeRule.onNodeWithTag("dial_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("dial_canvas").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("btn_target_n_plus").performScrollTo().performClick()
-        composeRule.onNodeWithTag("txt_target_n_value").assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_target_n_value").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_almanac").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithTag("soil_temp_gauge_canvas").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("soil_temp_gauge_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("soil_temp_gauge_canvas").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_field_key").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithTag("input_weed_search").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("input_weed_search").assertIsDisplayed()
+        composeRule.onNodeWithTag("input_weed_search").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
@@ -54,6 +54,6 @@ class TurfLogicUiTest {
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithTag("card_ai_result").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("card_ai_result").assertIsDisplayed()
+        composeRule.onNodeWithTag("card_ai_result").performScrollTo().assertIsDisplayed()
     }
 }

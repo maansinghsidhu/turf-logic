@@ -76,14 +76,6 @@ fun DialScreen(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        CultivarAndAreaCard(
-            activeCultivar = cultivar,
-            areaSqFt = state.activeZone.areaSqFt,
-            spreaderModel = state.activeZone.spreaderModel(),
-            useMetric = useMetric,
-            onUpdateZone = onUpdateZone,
-        )
-
         Card(
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -121,6 +113,14 @@ fun DialScreen(
             useMetric = useMetric,
             onApplyPreset = onApplyPreset,
             onUpdateBagRatio = onUpdateBagRatio,
+        )
+
+        CultivarAndAreaCard(
+            activeCultivar = cultivar,
+            areaSqFt = state.activeZone.areaSqFt,
+            spreaderModel = state.activeZone.spreaderModel(),
+            useMetric = useMetric,
+            onUpdateZone = onUpdateZone,
         )
 
         Button(
