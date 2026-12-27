@@ -49,7 +49,9 @@ class TurfLogicUiTest {
         }
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
+            val found = composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
+            if (!found) Thread.sleep(25)
+            found
         }
 
         composeRule.onNodeWithTag("nav_field_key").performClick()
@@ -63,8 +65,10 @@ class TurfLogicUiTest {
             composeRule.onAllNodesWithTag("btn_run_ai_sample_scan").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_run_ai_sample_scan").performScrollTo().assertIsDisplayed().performClick()
-        composeRule.waitUntil(timeoutMillis = 15_000) {
-            composeRule.onAllNodesWithTag("card_ai_result").fetchSemanticsNodes().isNotEmpty()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            val found = composeRule.onAllNodesWithTag("card_ai_result").fetchSemanticsNodes().isNotEmpty()
+            if (!found) Thread.sleep(25)
+            found
         }
         composeRule.onNodeWithTag("card_ai_result").performScrollTo().assertIsDisplayed()
     }
