@@ -31,9 +31,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -61,6 +58,7 @@ import com.northfield.turflogic.ui.TurfUiState
 import com.northfield.turflogic.ui.theme.LocalTurfPalette
 import java.util.Locale
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FieldKeyScreen(
     state: TurfUiState,
@@ -84,25 +82,29 @@ fun FieldKeyScreen(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            SegmentedButton(
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            FilterChip(
                 selected = selectedSection == 0,
                 onClick = { selectedSection = 0 },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 3),
+                label = { Text(stringResource(R.string.key_tab_weeds)) },
                 modifier = Modifier.testTag("seg_weed_safety"),
-            ) { Text(stringResource(R.string.key_tab_weeds)) }
-            SegmentedButton(
+            )
+            FilterChip(
                 selected = selectedSection == 1,
                 onClick = { selectedSection = 1 },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 3),
+                label = { Text(stringResource(R.string.key_tab_botanical)) },
                 modifier = Modifier.testTag("seg_botanical_key"),
-            ) { Text(stringResource(R.string.key_tab_botanical)) }
-            SegmentedButton(
+            )
+            FilterChip(
                 selected = selectedSection == 2,
                 onClick = { selectedSection = 2 },
-                shape = SegmentedButtonDefaults.itemShape(index = 2, count = 3),
+                label = { Text(stringResource(R.string.key_tab_ai_id)) },
                 modifier = Modifier.testTag("seg_ai_weed_id"),
-            ) { Text(stringResource(R.string.key_tab_ai_id)) }
+            )
         }
 
         when (selectedSection) {
