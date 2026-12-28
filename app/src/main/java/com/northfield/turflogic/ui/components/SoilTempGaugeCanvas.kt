@@ -110,7 +110,7 @@ fun SoilTempGaugeCanvas(
             Text(
                 text = "70°F",
                 style = TurfMonoStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize),
-                color = palette.harvestBrass,
+                color = palette.warningAmber,
             )
             Text(
                 text = "85°F+",

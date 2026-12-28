@@ -134,4 +134,5 @@
     <string name="paywall_select_plan">Elegir</string>
     <string name="paywall_restore">Restaurar compras</string>
     <string name="paywall_continue_free">Continuar gratis</string>
+    <string name="paywall_billing_terms">Las suscripciones se renuevan automáticamente salvo cancelación en Google Play al menos 24 horas antes de la renovación.</string>
 </resources>

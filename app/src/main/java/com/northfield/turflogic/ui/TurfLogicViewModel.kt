@@ -5,6 +5,7 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.northfield.turflogic.BuildConfig
 import com.northfield.turflogic.TurfLogicApplication
 import com.northfield.turflogic.data.ai.WeedAiIdentifier
 import com.northfield.turflogic.data.billing.ProOfferUi
@@ -209,7 +210,11 @@ class TurfLogicViewModel(application: Application) : AndroidViewModel(applicatio
         val weedEvals = filteredWeeds.map { weed ->
             TurfAgronomyEngine.evaluateWeedSafety(weed, cultivar, base.prefs.soilTempF)
         }
-        val tier = if (aux.storeEntitled || base.prefs.proPreviewEnabled) AppTier.PRO else AppTier.FREE
+        val tier = if (aux.storeEntitled || (BuildConfig.DEBUG && base.prefs.proPreviewEnabled)) {
+            AppTier.PRO
+        } else {
+            AppTier.FREE
+        }
 
         TurfUiState(
             isLoading = false,

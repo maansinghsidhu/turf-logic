@@ -134,4 +134,5 @@
     <string name="paywall_select_plan">Choose</string>
     <string name="paywall_restore">Restore Purchases</string>
     <string name="paywall_continue_free">Continue Free</string>
+    <string name="paywall_billing_terms">Subscriptions renew automatically unless canceled in Google Play at least 24 hours before renewal.</string>
 </resources>
