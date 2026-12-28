@@ -1,0 +1,28 @@
+appId: com.northfield.turflogic
+---
+- clearState
+- launchApp
+- tapOn:
+    id: "nav_field_key"
+- assertVisible:
+    id: "seg_weed_safety"
+- assertVisible:
+    id: "input_weed_search"
+- tapOn:
+    id: "input_weed_search"
+- inputText: "crabgrass"
+- hideKeyboard
+- assertVisible:
+    id: "badge_safety_crabgrass"
+- tapOn:
+    id: "btn_log_weed_crabgrass"
+- takeScreenshot: "02-weed-safety-check"
+- tapOn:
+    id: "seg_botanical_key"
+- scrollUntilVisible:
+    element:
+      text: ".*Tall Fescue.*"
+    direction: DOWN
+- assertVisible:
+    text: ".*Tall Fescue.*"
+- takeScreenshot: "02-botanical-key"

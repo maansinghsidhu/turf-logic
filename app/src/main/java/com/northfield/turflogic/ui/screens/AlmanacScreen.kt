@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -64,7 +65,10 @@ fun AlmanacScreen(
     onOpenDial: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var pendingDelete by remember { mutableStateOf<ApplicationLogEntity?>(null) }
+    var pendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDelete = pendingDeleteId?.let { id ->
+        state.activeZoneApplications.firstOrNull { it.id == id }
+    }
 
     Column(
         modifier = modifier
@@ -82,7 +86,7 @@ fun AlmanacScreen(
             state = state,
             onExportCsv = onExportCsv,
             onExportPdf = onExportPdf,
-            onRequestDelete = { pendingDelete = it },
+            onRequestDelete = { pendingDeleteId = it.id },
             onOpenDial = onOpenDial,
         )
         Spacer(modifier = Modifier.height(12.dp))
@@ -93,9 +97,9 @@ fun AlmanacScreen(
             productName = target.productName,
             onConfirm = {
                 onDeleteApplication(target.id)
-                pendingDelete = null
+                pendingDeleteId = null
             },
-            onDismiss = { pendingDelete = null },
+            onDismiss = { pendingDeleteId = null },
         )
     }
 }

@@ -131,4 +131,5 @@
     <string name="paywall_select_plan">选择方案</string>
     <string name="paywall_restore">恢复购买</string>
     <string name="paywall_continue_free">继续使用免费版</string>
+    <string name="paywall_billing_terms">除非在续订前至少 24 小时在 Google Play 中取消，否则订阅将自动续订。</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -31,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -41,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.turflogic.R
 import com.northfield.turflogic.domain.ApplicationCategory
@@ -65,7 +68,7 @@ fun DialScreen(
     onLogApplication: (String, ApplicationCategory, String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showLogDialog by remember { mutableStateOf(false) }
+    var showLogDialog by rememberSaveable { mutableStateOf(false) }
     val cultivar = state.activeZone.cultivar()
     val useMetric = state.preferences.useMetric
 
@@ -127,7 +130,7 @@ fun DialScreen(
             onClick = { showLogDialog = true },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(52.dp)
+                .heightIn(min = 52.dp)
                 .testTag("btn_log_application"),
         ) {
             Icon(imageVector = Icons.Default.Check, contentDescription = null)
@@ -360,7 +363,8 @@ private fun MetricMiniCard(
                 text = title,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = value,
@@ -441,56 +445,60 @@ private fun NpkRatioInputsRow(
     val bagVal = if (useMetric) (bagLbs * TurfAgronomyEngine.LBS_TO_KG).toInt() else bagLbs.toInt()
     var bagText by remember(bagLbs, useMetric) { mutableStateOf(bagVal.toString()) }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(
-            value = nText,
-            onValueChange = { raw ->
-                nText = raw.filter { it.isDigit() }
-                nText.toDoubleOrNull()?.let { onUpdateBagRatio(it, pPct, kPct, bagLbs) }
-            },
-            label = { Text(stringResource(R.string.label_n_pct)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_n_pct"),
-        )
-        OutlinedTextField(
-            value = pText,
-            onValueChange = { raw ->
-                pText = raw.filter { it.isDigit() }
-                pText.toDoubleOrNull()?.let { onUpdateBagRatio(nPct, it, kPct, bagLbs) }
-            },
-            label = { Text(stringResource(R.string.label_p_pct)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_p_pct"),
-        )
-        OutlinedTextField(
-            value = kText,
-            onValueChange = { raw ->
-                kText = raw.filter { it.isDigit() }
-                kText.toDoubleOrNull()?.let { onUpdateBagRatio(nPct, pPct, it, bagLbs) }
-            },
-            label = { Text(stringResource(R.string.label_k_pct)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.weight(1f).testTag("input_k_pct"),
-        )
-        OutlinedTextField(
-            value = bagText,
-            onValueChange = { raw ->
-                bagText = raw.filter { it.isDigit() }
-                bagText.toDoubleOrNull()?.let { v ->
-                    val lbs = if (useMetric) v / TurfAgronomyEngine.LBS_TO_KG else v
-                    if (lbs >= 1.0) onUpdateBagRatio(nPct, pPct, kPct, lbs)
-                }
-            },
-            label = {
-                Text(stringResource(if (useMetric) R.string.label_bag_kg else R.string.label_bag_lbs))
-            },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.weight(1.2f).testTag("input_bag_weight"),
-        )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = nText,
+                onValueChange = { raw ->
+                    nText = raw.filter { it.isDigit() }
+                    nText.toDoubleOrNull()?.let { onUpdateBagRatio(it, pPct, kPct, bagLbs) }
+                },
+                label = { Text(stringResource(R.string.label_n_pct)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_n_pct"),
+            )
+            OutlinedTextField(
+                value = pText,
+                onValueChange = { raw ->
+                    pText = raw.filter { it.isDigit() }
+                    pText.toDoubleOrNull()?.let { onUpdateBagRatio(nPct, it, kPct, bagLbs) }
+                },
+                label = { Text(stringResource(R.string.label_p_pct)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_p_pct"),
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = kText,
+                onValueChange = { raw ->
+                    kText = raw.filter { it.isDigit() }
+                    kText.toDoubleOrNull()?.let { onUpdateBagRatio(nPct, pPct, it, bagLbs) }
+                },
+                label = { Text(stringResource(R.string.label_k_pct)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_k_pct"),
+            )
+            OutlinedTextField(
+                value = bagText,
+                onValueChange = { raw ->
+                    bagText = raw.filter { it.isDigit() }
+                    bagText.toDoubleOrNull()?.let { v ->
+                        val lbs = if (useMetric) v / TurfAgronomyEngine.LBS_TO_KG else v
+                        if (lbs >= 1.0) onUpdateBagRatio(nPct, pPct, kPct, lbs)
+                    }
+                },
+                label = {
+                    Text(stringResource(if (useMetric) R.string.label_bag_kg else R.string.label_bag_lbs))
+                },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_bag_weight"),
+            )
+        }
     }
 }
 
@@ -504,9 +512,10 @@ private fun LogApplicationDialog(
     val defaultName = "${state.preferences.nPercent.toInt()}-" +
         "${state.preferences.pPercent.toInt()}-" +
         "${state.preferences.kPercent.toInt()} Granular"
-    var productName by remember { mutableStateOf(defaultName) }
-    var notes by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf(ApplicationCategory.FERTILIZER) }
+    var productName by rememberSaveable { mutableStateOf(defaultName) }
+    var notes by rememberSaveable { mutableStateOf("") }
+    var categoryName by rememberSaveable { mutableStateOf(ApplicationCategory.FERTILIZER.name) }
+    val category = ApplicationCategory.valueOf(categoryName)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -518,7 +527,9 @@ private fun LogApplicationDialog(
         },
         text = {
             Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 OutlinedTextField(
@@ -532,7 +543,7 @@ private fun LogApplicationDialog(
                     ApplicationCategory.entries.forEach { item ->
                         FilterChip(
                             selected = item == category,
-                            onClick = { category = item },
+                            onClick = { categoryName = item.name },
                             label = { Text(item.name.replace("_", " ")) },
                         )
                     }

@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.sp
 import com.northfield.turflogic.data.local.ThemePreference
 
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF2B7A3E),
+    primary = Color(0xFF1F6630),
     onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFC7ECD0),
     onPrimaryContainer = Color(0xFF0D3318),
@@ -175,7 +175,7 @@ fun TurfLogicTheme(
             harvestBrass = Color(0xFFC68B2C),
             onHarvestBrass = Color(0xFF1A1405),
             soilPrimeTeal = Color(0xFF2D6A74),
-            warningAmber = Color(0xFF9A5B00),
+            warningAmber = Color(0xFF7D4B00),
             warningContainer = Color(0xFFF6E3BA),
             onWarningContainer = Color(0xFF362100),
             dangerRed = Color(0xFFB3261E),

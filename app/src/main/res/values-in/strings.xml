@@ -131,4 +131,5 @@
     <string name="paywall_select_plan">Pilih</string>
     <string name="paywall_restore">Pulihkan Pembelian</string>
     <string name="paywall_continue_free">Lanjutkan Gratis</string>
+    <string name="paywall_billing_terms">Langganan diperpanjang otomatis kecuali dibatalkan di Google Play setidaknya 24 jam sebelum perpanjangan.</string>
 </resources>

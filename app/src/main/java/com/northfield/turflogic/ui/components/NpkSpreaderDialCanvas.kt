@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -102,10 +102,13 @@ fun NpkSpreaderDialCanvas(
     )
 
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(modifier = Modifier.size(248.dp), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier.defaultMinSize(minWidth = 248.dp, minHeight = 248.dp),
+            contentAlignment = Alignment.Center,
+        ) {
             Canvas(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .size(248.dp)
                     .testTag("dial_canvas")
                     .semantics { contentDescription = dialDescription }
                     .pointerInput(Unit) {
@@ -284,7 +287,7 @@ private fun DialCenterReadout(
             } else {
                 String.format(Locale.US, "%.2f lb", targetNPer1000)
             },
-            style = TurfMonoStyle.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold),
+            style = TurfMonoStyle.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
             color = colors.onSurface,
             modifier = Modifier.testTag("txt_target_n_value"),
         )
@@ -344,7 +347,7 @@ private fun DialStepperRow(
             Text(
                 text = spreaderSetting,
                 style = TurfMonoStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
-                color = palette.harvestBrass,
+                color = palette.warningAmber,
                 modifier = Modifier.testTag("txt_spreader_setting"),
             )
         }

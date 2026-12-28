@@ -131,4 +131,5 @@
     <string name="paywall_select_plan">اختر</string>
     <string name="paywall_restore">استعادة المشتريات</string>
     <string name="paywall_continue_free">المتابعة بالمجاني</string>
+    <string name="paywall_billing_terms">تتجدد الاشتراكات تلقائيًا ما لم يتم إلغاؤها في Google Play قبل 24 ساعة على الأقل من التجديد.</string>
 </resources>

@@ -1,0 +1,40 @@
+appId: com.northfield.turflogic
+---
+- clearState
+- launchApp
+- assertVisible:
+    id: "dial_canvas"
+- assertVisible:
+    id: "txt_target_n_value"
+- tapOn:
+    id: "btn_target_n_plus"
+- takeScreenshot: "01-dial-gauge"
+- scrollUntilVisible:
+    element:
+      id: "chip_npk_46-0-0"
+    direction: DOWN
+- tapOn:
+    id: "chip_npk_46-0-0"
+- scrollUntilVisible:
+    element:
+      id: "chip_cultivar_TALL_FESCUE"
+    direction: DOWN
+- tapOn:
+    id: "chip_cultivar_TALL_FESCUE"
+- scrollUntilVisible:
+    element:
+      id: "btn_log_application"
+    direction: DOWN
+- tapOn:
+    id: "btn_log_application"
+- assertVisible:
+    id: "input_log_product"
+- tapOn:
+    id: "btn_confirm_log_app"
+- tapOn:
+    id: "nav_almanac"
+- assertVisible:
+    id: "soil_temp_gauge_canvas"
+- assertNotVisible:
+    id: "empty_applications_state"
+- takeScreenshot: "01-almanac-logged"

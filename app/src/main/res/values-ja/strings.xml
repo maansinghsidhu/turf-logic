@@ -134,4 +134,5 @@
     <string name="paywall_select_plan">選択</string>
     <string name="paywall_restore">購入を復元</string>
     <string name="paywall_continue_free">無料で続ける</string>
+    <string name="paywall_billing_terms">更新の24時間前までにGoogle Playで解約しない限り、サブスクリプションは自動更新されます。</string>
 </resources>

@@ -1,0 +1,67 @@
+appId: com.northfield.turflogic
+---
+- clearState
+- launchApp
+- tapOn:
+    id: "nav_field_key"
+- tapOn:
+    id: "seg_ai_weed_id"
+- assertVisible:
+    id: "btn_unlock_ai_pro"
+- tapOn:
+    id: "btn_unlock_ai_pro"
+- assertVisible:
+    id: "btn_close_paywall"
+- takeScreenshot: "03-paywall-sheet"
+- scrollUntilVisible:
+    element:
+      id: "switch_paywall_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_paywall_pro_preview"
+- scrollUntilVisible:
+    element:
+      id: "btn_close_paywall"
+    direction: UP
+- tapOn:
+    id: "btn_close_paywall"
+- assertNotVisible:
+    id: "btn_close_paywall"
+- scrollUntilVisible:
+    element:
+      id: "btn_run_ai_sample_scan"
+    direction: DOWN
+- assertVisible:
+    id: "btn_run_ai_sample_scan"
+- tapOn:
+    id: "btn_run_ai_sample_scan"
+- scrollUntilVisible:
+    element:
+      id: "card_ai_result"
+    direction: DOWN
+- assertVisible:
+    id: "card_ai_result"
+- takeScreenshot: "03-ai-result"
+- tapOn:
+    id: "nav_settings"
+- scrollUntilVisible:
+    element:
+      id: "btn_add_zone"
+    direction: DOWN
+- tapOn:
+    id: "btn_add_zone"
+- assertVisible:
+    id: "input_zone_name"
+- tapOn:
+    id: "input_zone_name"
+- inputText: "Back Lawn"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_add_zone"
+- scrollUntilVisible:
+    element:
+      text: ".*Back Lawn.*"
+    direction: DOWN
+- assertVisible:
+    text: ".*Back Lawn.*"
+- takeScreenshot: "03-multi-zone-settings"

@@ -37,7 +37,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.turflogic.BuildConfig
 import com.northfield.turflogic.R
 import com.northfield.turflogic.data.local.ThemePreference
 import com.northfield.turflogic.domain.AppTier
@@ -70,7 +71,7 @@ fun SettingsScreen(
     onSyncCloudNow: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showAddZoneDialog by remember { mutableStateOf(false) }
+    var showAddZoneDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -180,27 +181,29 @@ private fun ProTierCard(
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.settings_pro_preview_title),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_pro_preview_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+            if (BuildConfig.DEBUG) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_pro_preview_title),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_pro_preview_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = state.preferences.proPreviewEnabled,
+                        onCheckedChange = onToggleProPreview,
+                        modifier = Modifier.testTag("switch_pro_preview"),
                     )
                 }
-                Switch(
-                    checked = state.preferences.proPreviewEnabled,
-                    onCheckedChange = onToggleProPreview,
-                    modifier = Modifier.testTag("switch_pro_preview"),
-                )
             }
         }
     }
@@ -448,9 +451,10 @@ private fun AddZoneDialog(
     onConfirm: (String, TurfCultivar, Double) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var area by remember { mutableStateOf("4000") }
-    var cultivar by remember { mutableStateOf(TurfCultivar.BERMUDA) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var area by rememberSaveable { mutableStateOf("4000") }
+    var cultivarName by rememberSaveable { mutableStateOf(TurfCultivar.BERMUDA.name) }
+    val cultivar = TurfCultivar.valueOf(cultivarName)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -462,7 +466,9 @@ private fun AddZoneDialog(
         },
         text = {
             Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedTextField(
@@ -484,7 +490,7 @@ private fun AddZoneDialog(
                     TurfCultivar.entries.forEach { item ->
                         FilterChip(
                             selected = item == cultivar,
-                            onClick = { cultivar = item },
+                            onClick = { cultivarName = item.name },
                             label = { Text(item.displayName) },
                         )
                     }
