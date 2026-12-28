@@ -19,7 +19,18 @@ appId: com.northfield.turflogic
     direction: DOWN
 - tapOn:
     id: "switch_paywall_pro_preview"
-- pressKey: back
+- scrollUntilVisible:
+    element:
+      id: "btn_close_paywall"
+    direction: UP
+- tapOn:
+    id: "btn_close_paywall"
+- assertNotVisible:
+    id: "btn_close_paywall"
+- scrollUntilVisible:
+    element:
+      id: "btn_run_ai_sample_scan"
+    direction: DOWN
 - assertVisible:
     id: "btn_run_ai_sample_scan"
 - tapOn:
@@ -47,5 +58,10 @@ appId: com.northfield.turflogic
 - hideKeyboard
 - tapOn:
     id: "btn_confirm_add_zone"
-- assertVisible: "Back Lawn"
+- scrollUntilVisible:
+    element:
+      text: ".*Back Lawn.*"
+    direction: DOWN
+- assertVisible:
+    text: ".*Back Lawn.*"
 - takeScreenshot: "03-multi-zone-settings"
